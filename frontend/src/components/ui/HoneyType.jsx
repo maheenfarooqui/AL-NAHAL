@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import bg from "../../assets/bg.png";
+import bg from "../../assets/bg.webp";
 import tick from "../../assets/tick.png";
 import img1 from "../../assets/img1.svg";
 import img2 from "../../assets/img2.svg";
