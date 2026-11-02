@@ -1,0 +1,196 @@
+
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+
+export default function ProductDetails() {
+  const { id } = useParams();
+
+  const [product, setProduct] = useState(null);
+  const [quantity, setQuantity] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function fetchProduct() {
+      try {
+        setLoading(true);
+        setError("");
+        setProduct(null);
+        setQuantity(1);
+
+        const data = await getProductById(id);
+
+        const response = data.response;
+        if (!response.ok) {
+          throw new Error(data.message || "Product could not be loaded.");
+        }
+
+        setProduct(data.product || data);
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          setError(err.message || "Something went wrong.");
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    fetchProduct();
+
+    return () => controller.abort();
+  }, [id]);
+
+  const handleAddToCart = () => {
+    // Next step: connect this button to your Redux cart.
+    console.log("Add to cart:", product, "Quantity:", quantity);
+  };
+
+  if (loading) {
+    return (
+      <div className="grid min-h-[60vh] place-items-center bg-[#F8F2EE]">
+        <p className="text-sm text-[#674039]">Loading your honey...</p>
+      </div>
+    );
+  }
+
+  if (error || !product) {
+    return (
+      <div className="grid min-h-[60vh] place-items-center bg-[#F8F2EE] px-5">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold text-[#603A35]">
+            Product not found
+          </h2>
+          <p className="mt-3 text-sm text-[#8B7770]">
+            {error || "This product may no longer be available."}
+          </p>
+          <Link
+            to="/"
+            className="mt-6 inline-block rounded-md bg-[#F36B32] px-6 py-3 text-sm font-semibold text-white"
+          >
+            Back to Store
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const stock = Number(product.stock) || 0;
+  const imageUrl = product.image;
+
+  return (
+    <main className="min-h-screen bg-[#F8F2EE] px-5 py-8 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-6xl">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 text-sm text-[#8B7770] transition hover:text-[#F36B32]"
+        >
+          <span>←</span> Back to Store
+        </Link>
+
+        <section className="mt-7 grid gap-8 rounded-xl bg-[#FFFDFA] p-5 shadow-sm sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10">
+          {/* Product Image */}
+          <div className="flex min-h-[320px] items-center justify-center overflow-hidden rounded-lg bg-[#F8F2EE] p-5 sm:min-h-[480px] sm:p-8">
+            {imageUrl ? (
+              <img
+                src={imageUrl}
+                alt={product.name}
+                className="h-full max-h-[480px] w-full object-contain"
+              />
+            ) : (
+              <p className="text-sm text-[#8B7770]">No image available</p>
+            )}
+          </div>
+
+          {/* Product Information */}
+          <div className="flex flex-col justify-center py-2 sm:py-5">
+            <p
+              className={`mb-3 text-sm font-medium ${
+                stock > 0 ? "text-green-700" : "text-red-600"
+              }`}
+            >
+              {stock > 0 ? "● In stock" : "● Out of stock"}
+            </p>
+
+            <h1 className="font-serif text-3xl font-bold leading-tight text-[#603A35] sm:text-4xl">
+              {product.name}
+            </h1>
+
+            {product.slug && (
+              <p className="mt-3 text-sm text-[#8B7770]">
+                Product: {product.slug}
+              </p>
+            )}
+
+            <p className="mt-6 text-2xl font-bold text-[#F36B32]">
+              Rs. {Number(product.price).toLocaleString("en-PK")}
+            </p>
+
+            <div className="my-7 border-t border-[#EDE2DC]" />
+
+            <div className="flex flex-wrap items-center gap-4">
+              <label htmlFor="quantity" className="text-sm font-medium">
+                Quantity
+              </label>
+
+              <input
+                id="quantity"
+                type="number"
+                min="1"
+                max={stock}
+                value={quantity}
+                disabled={stock === 0}
+                onChange={(e) => {
+                  const value = Number(e.target.value);
+                  if (Number.isInteger(value) && value >= 1 && value <= stock) {
+                    setQuantity(value);
+                  }
+                }}
+                className="w-20 rounded-md border border-[#E6D9D1] bg-white px-3 py-3 text-center outline-none focus:border-[#F36B32] disabled:opacity-50"
+              />
+
+              <button
+                type="button"
+                onClick={handleAddToCart}
+                disabled={stock === 0}
+                className="rounded-md bg-[#F36B32] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#DC5725] disabled:cursor-not-allowed disabled:bg-gray-400"
+              >
+                {stock > 0 ? "Add to Cart" : "Out of Stock"}
+              </button>
+            </div>
+
+            <div className="mt-8 border-t border-[#EDE2DC]">
+              <p className="border-b border-[#EDE2DC] py-4 text-xs font-semibold uppercase tracking-wider text-[#F36B32]">
+                Product Description
+              </p>
+
+              <p className="mt-5 whitespace-pre-line text-sm leading-7 text-[#8B7770] sm:text-base">
+                {product.description}
+              </p>
+
+              {product.weight && (
+                <p className="mt-5 text-sm text-[#8B7770]">
+                  <span className="font-semibold text-[#603A35]">
+                    Weight:
+                  </span>{" "}
+                  {product.weight}
+                </p>
+              )}
+
+              <p className="mt-3 text-sm text-[#8B7770]">
+                <span className="font-semibold text-[#603A35]">
+                  Availability:
+                </span>{" "}
+                {stock > 0 ? `${stock} available` : "Currently unavailable"}
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}
+
