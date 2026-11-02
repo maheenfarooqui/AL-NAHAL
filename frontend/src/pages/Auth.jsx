@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.gif";
 import { registerUser, loginUser ,googleLogin } from "../api/authApi/authApi";
 
 export default function Auth() {
@@ -152,7 +152,7 @@ export default function Auth() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-md bg-[#F36B32] px-4 py-3 text-sm font-bold font-body text-white transition hover:-translate-y-0.5 hover:bg-[#DC5725] focus:outline-none focus:ring-2 focus:ring-[#F36B32]/40 disabled:cursor-not-allowed disabled:opacity-60"
+              className="cursor-pointer  w-full rounded-md bg-[#F36B32] px-4 py-3 text-sm font-bold font-body text-white transition hover:-translate-y-0.5 hover:bg-[#DC5725] focus:outline-none focus:ring-2 focus:ring-[#F36B32]/40 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading
                 ? "Please wait..."
@@ -191,7 +191,7 @@ export default function Auth() {
             <button
               type="button"
               onClick={() => setIsLogin((prev) => !prev)}
-              className="font-bold font-body text-[#F36B32] hover:underline"
+              className="cursor-pointer font-bold font-body text-[#F36B32] hover:underline"
             >
               {isLogin ? "Sign Up" : "Login"}
             </button>

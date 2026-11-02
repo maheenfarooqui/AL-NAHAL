@@ -1,9 +1,14 @@
 
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { getProductById } from "../api/productApi/productApi";
+import { useDispatch } from "react-redux";
+import { toast } from "react-toastify";
+import { addCartItem } from "../redux/features/cart/cartSlice";
 
 export default function ProductDetails() {
   const { id } = useParams();
+  const dispatch = useDispatch();
 
   const [product, setProduct] = useState(null);
   const [quantity, setQuantity] = useState(1);
@@ -22,10 +27,6 @@ export default function ProductDetails() {
 
         const data = await getProductById(id);
 
-        const response = data.response;
-        if (!response.ok) {
-          throw new Error(data.message || "Product could not be loaded.");
-        }
 
         setProduct(data.product || data);
       } catch (err) {
@@ -44,10 +45,24 @@ export default function ProductDetails() {
     return () => controller.abort();
   }, [id]);
 
-  const handleAddToCart = () => {
-    // Next step: connect this button to your Redux cart.
-    console.log("Add to cart:", product, "Quantity:", quantity);
-  };
+const handleAddToCart = async () => {
+  try {
+    await dispatch(
+      addCartItem({
+        productId: product._id,
+        quantity: quantity,
+      }),
+    ).unwrap();
+
+    toast.success(`${product.name} added to cart!`);
+  } catch (error) {
+    toast.error(
+      typeof error === "string"
+        ? error
+        : "Please log in to add products to your cart.",
+    );
+  }
+};
 
   if (loading) {
     return (
@@ -156,7 +171,7 @@ export default function ProductDetails() {
                 type="button"
                 onClick={handleAddToCart}
                 disabled={stock === 0}
-                className="rounded-md bg-[#F36B32] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#DC5725] disabled:cursor-not-allowed disabled:bg-gray-400"
+                className="cursor-pointer rounded-md bg-[#F36B32] px-7 py-3 text-sm font-bold text-white transition hover:bg-[#DC5725] disabled:cursor-not-allowed disabled:bg-gray-400"
               >
                 {stock > 0 ? "Add to Cart" : "Out of Stock"}
               </button>
