@@ -7,10 +7,21 @@ import orderRoute from "./routes/order.route.js";
 import postRoute from "./routes/post.route.js";
 import contactRoute from "./routes/contact.route.js";
 import passport from "./config/passport.js";
-
+import cors from "cors";
 
 
 const app = express();
+
+app.use(
+  cors({
+    origin: [
+      "https://al-nahal.vercel.app",
+      "http://localhost:5173",
+    ],
+    credentials: true,
+  }),
+);
+
 
 app.use(express.json());
 app.use(cookieParser());
