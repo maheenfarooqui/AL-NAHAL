@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { UserRound, LogOut } from "lucide-react";
+
+import { UserRound, LogOut, ChevronDown } from "lucide-react";
+
 import { toast } from "react-toastify";
 import { getCurrentUser, logoutUser } from "../../api/authApi/authApi";
 import { useDispatch } from "react-redux";
@@ -14,6 +16,7 @@ import menu from "../../assets/menu.png";
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
   const dispatch = useDispatch();
 
   const closeMenu = () => {
@@ -170,46 +173,80 @@ const Header = () => {
               Contact Us
             </a>
           </div>
-
-          {!checkingAuth && user && (
-            <Link
-              to="/my-orders"
-              onClick={closeMenu}
-              className="ml-5 font-heading text-lg text-[#5A3733] transition hover:text-[#EB6D2F] md:text-base"
-            >
-              My Orders
-            </Link>
-          )}
-
-          {!checkingAuth &&
-            (user ? (
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="ml-5 inline-flex items-center gap-2 font-heading text-lg text-[#5A3733] transition hover:text-[#EB6D2F] md:text-base"
-              >
-                <LogOut size={22} />
-                Logout
-              </button>
-            ) : (
-              <Link
-                to="/auth"
-                onClick={closeMenu}
-                aria-label="Sign up or login"
-                className="ml-5 inline-flex items-center gap-2 font-heading text-lg text-[#5A3733] transition hover:text-[#EB6D2F] md:text-base"
-              >
-                <UserRound size={23} strokeWidth={1.8} />
-                Sign Up
-              </Link>
-            ))}
-
-          {/* Buy Honey */}
+   {/* Buy Honey */}
           <button
             onClick={closeMenu}
             className="rounded-[10px] border-2 border-[#EB6D2F] bg-transparent px-5 py-2.5 font-heading font-bold text-[#5A3733] transition hover:bg-[#EB6D2F] hover:text-white md:ml-5"
-          >
+          > 
             <a href="#stor">Buy Honey</a>
-          </button>
+           </button> 
+        
+{!checkingAuth && (
+  <div className="relative ml-5">
+    <button
+      type="button"
+      onClick={() => setIsProfileOpen(!isProfileOpen)}
+      className="cursor-pointer inline-flex items-center gap-2 font-heading text-lg text-[#5A3733] transition hover:text-[#EB6D2F]"
+      aria-expanded={isProfileOpen}
+      aria-label="Open profile menu"
+    >
+      <UserRound size={24} strokeWidth={1.8} />
+
+      {user && (
+        <span className="cursor-pointer max-w-[120px] truncate">
+          {user.username || user.name || user.email?.split("@")[0] || "User"}
+        </span>
+      )}
+
+      <ChevronDown size={16} />
+    </button>
+
+    {isProfileOpen && (
+      <div className="absolute right-0 top-full mt-3 w-48 rounded-xl border border-[#E8DCD4] bg-[#F9F4F0] py-2 shadow-lg">
+        {user ? (
+          <>
+            <Link
+              to="/my-orders"
+              onClick={() => {
+                closeMenu();
+                setIsProfileOpen(false);
+              }}
+              className="block px-4 py-3 font-heading text-[#5A3733] no-underline transition hover:bg-[#EFE3DA] hover:text-[#EB6D2F]"
+            >
+              My Orders
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => {
+                setIsProfileOpen(false);
+                handleLogout();
+              }}
+              className="flex w-full items-center gap-2 px-4 py-3 text-left font-heading text-[#5A3733] transition hover:bg-[#EFE3DA] hover:text-[#EB6D2F]"
+            >
+              <LogOut size={18} />
+              Logout
+            </button>
+          </>
+        ) : (
+          <Link
+            to="/auth"
+            onClick={() => {
+              closeMenu();
+              setIsProfileOpen(false);
+            }}
+            className="cursor-pointer block px-4 py-3 font-heading text-[#5A3733] no-underline transition  hover:text-[#EB6D2F]"
+          >
+            Sign Up / Login
+          </Link>
+        )}
+      </div>
+    )}
+  </div>
+)}
+
+
+       
         </div>
       </nav>
     </header>

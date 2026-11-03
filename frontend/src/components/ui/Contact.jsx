@@ -2,6 +2,7 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import { contactUs } from "../../api/contactApi/contactApi";
 
+
 function Contact() {
 const [loading, setLoading] = useState(false);
 
@@ -52,6 +53,7 @@ const [loading, setLoading] = useState(false);
 
           <h2 className="font-heading text-3xl font-bold text-[#5A3733] sm:text-4xl">
             CONTACT US ANYTIME
+           
           </h2>
 
           <p className="font-body text-base leading-7 text-[#725550]">

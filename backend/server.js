@@ -13,28 +13,18 @@
 
 
 
+
 import dotenv from "dotenv";
 import app from "./src/app.js";
-import connectDb from "./src/db/db.js";
 
 dotenv.config();
 
-let dbConnected = false;
+if (process.env.NODE_ENV !== "production") {
+  const PORT = process.env.PORT || 3000;
 
-app.use(async (req, res, next) => {
-  try {
-    if (!dbConnected) {
-      await connectDb();
-      dbConnected = true;
-    }
-    next();
-  } catch (error) {
-    console.error("Database connection failed:", error);
-    res.status(500).json({
-      success: false,
-      message: "Database connection failed",
-    });
-  }
-});
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
 
 export default app;

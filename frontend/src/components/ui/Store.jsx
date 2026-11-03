@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { getProducts } from "../../api/productApi/productApi";
 import ProductCard from "../layout/ProductCard";
+import HoneyAnim from "../layout/HoneyAnim";
 
 function Store() {
   const trackRef = useRef(null);
@@ -78,6 +79,7 @@ function Store() {
 
           <h1 className="relative inline-block pb-2 font-heading text-4xl font-bold text-[#5A3733] after:absolute after:bottom-0 after:left-0 after:h-[5px] after:w-[50px] after:rounded-sm after:bg-[#EB6D2F] sm:text-5xl md:text-6xl">
             OUR HONEY
+            <HoneyAnim className="left-[70px]" />
           </h1>
 
           <p className="max-w-[700px] text-center font-body text-sm leading-7 text-[#41393F] md:text-base lg:text-lg">

@@ -1,10 +1,6 @@
-
 import { useEffect, useState } from "react";
 import { getMyOrders } from "../api/orderApi/orderApi";
-
-
-
-
+import { Link } from "react-router-dom";
 
 const orderSteps = [
   "PLACED",
@@ -27,9 +23,7 @@ function OrderTracking({ status }) {
 
   return (
     <div className="mt-6 py-5 px-3 rounded-lg bg-[#F9F4F0]">
-      <h3 className="mb-5 font-semibold text-[#5A3733]">
-        Order Tracking
-      </h3>
+      <h3 className="mb-5 font-semibold text-[#5A3733]">Order Tracking</h3>
 
       <div className="flex items-start justify-between">
         {orderSteps.map((step, index) => {
@@ -55,9 +49,7 @@ function OrderTracking({ status }) {
               </p>
 
               {index !== orderSteps.length - 1 && (
-                <div
-                  className={`absolute`}
-                />
+                <div className={`absolute`} />
               )}
             </div>
           );
@@ -101,7 +93,7 @@ function MyOrders() {
       } catch (error) {
         setError(
           error.response?.data?.message ||
-          "Unable to load your orders. Please try again."
+            "Unable to load your orders. Please try again.",
         );
       } finally {
         setLoading(false);
@@ -131,9 +123,10 @@ function MyOrders() {
     <section className="min-h-screen px-4 py-12">
       <div className="max-w-5xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-3xl font-semibold text-[#5A3733]">
-            My Orders
-          </h1>
+          <Link to="/" className="text-sm transition tex-red-600 hover:text-yellow">
+          ← Back to Home
+        </Link>
+          <h1 className="text-3xl font-semibold text-[#5A3733]">My Orders</h1>
           <p className="text-gray-500 mt-2">
             Track and manage your previous orders.
           </p>
@@ -230,7 +223,6 @@ function MyOrders() {
                 </div>
                 <OrderTracking status={order.orderStatus} />
               </div>
-              
             ))}
           </div>
         )}

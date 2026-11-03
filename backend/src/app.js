@@ -8,9 +8,31 @@ import postRoute from "./routes/post.route.js";
 import contactRoute from "./routes/contact.route.js";
 import passport from "./config/passport.js";
 import cors from "cors";
-
+import mongoose from "mongoose";
+import connectDb from "./db/db.js";
+import helmet from "helmet";
 
 const app = express();
+app.use(helmet());
+let dbConnected = false;
+
+app.use(async (req, res, next) => {
+  try {
+    if (mongoose.connection.readyState !== 1) {
+      await connectDb();
+    }
+
+    dbConnected = true;
+    next();
+  } catch (error) {
+    console.error("Database connection failed:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Database connection failed",
+    });
+  }
+});
 
 app.use(
   cors({

@@ -1,16 +1,16 @@
-
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 
 dotenv.config();
 
-
-
 async function main() {
-  await mongoose.connect(process.env.MONGO_URI);
- console.log("DB successfully connected");
-
-
+  if (mongoose.connection.readyState === 1) {
+    return;
   }
 
-  export default main;
+  await mongoose.connect(process.env.MONGO_URI);
+
+  console.log("DB successfully connected");
+}
+
+export default main;

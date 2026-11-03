@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import honeyImage from "../../assets/honey-faq.webp"
+import HoneyAnim from "../layout/HoneyAnim";
 
 const faqs = [
   {
@@ -50,6 +51,7 @@ export default function FAQ() {
 
   <h1 className="relative mb-6 inline-block pb-3 font-heading text-4xl font-bold text-[#5A3733] after:absolute after:bottom-0 after:left-0 after:h-[5px] after:w-[86px] after:rounded-sm after:bg-[#EB6D2F] sm:text-5xl md:text-6xl">
     Honey FAQs
+     <HoneyAnim className="left-[70px]" /> 
   </h1>
 
   <p className="mb-10 text-lg leading-relaxed text-[#343434] sm:text-xl font-body">

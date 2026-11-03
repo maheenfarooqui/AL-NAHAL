@@ -1,9 +1,8 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import logo from "../assets/logo.gif";
-import { registerUser, loginUser ,googleLogin } from "../api/authApi/authApi";
+import { registerUser, loginUser, googleLogin } from "../api/authApi/authApi";
 
 export default function Auth() {
   const [isLogin, setIsLogin] = useState(false);
@@ -51,10 +50,7 @@ export default function Auth() {
   return (
     <main className="min-h-screen bg-[#F8F2EE] px-5 text-[#603A35]">
       <header className="mx-auto flex h-20 max-w-6xl items-center justify-between">
-        <Link
-          to="/"
-          className="text-sm transition hover:text-[#F36B32]"
-        >
+        <Link to="/" className="text-sm transition hover:text-[#F36B32]">
           ← Back to Home
         </Link>
       </header>
@@ -161,31 +157,29 @@ export default function Auth() {
                   : "Create My Account"}
             </button>
           </form>
-<div className="mt-5">
-  <div className="flex items-center gap-3">
-    <div className="h-px flex-1 bg-[#EEE2DC]" />
-    <span className="text-xs text-[#A3948D]">OR</span>
-    <div className="h-px flex-1 bg-[#EEE2DC]" />
-  </div>
+          <div className="mt-5">
+            <div className="flex items-center gap-3">
+              <div className="h-px flex-1 bg-[#EEE2DC]" />
+              <span className="text-xs text-[#A3948D]">OR</span>
+              <div className="h-px flex-1 bg-[#EEE2DC]" />
+            </div>
 
-  <button
-    type="button"
-    onClick={googleLogin}
-    className="cursor-pointer mt-5 flex w-full items-center justify-center gap-3 rounded-md border border-[#EEE2DC] bg-white px-4 py-3 text-sm font-bold text-[#603A35] transition hover:bg-[#FAF5F1]"
-  >
-    <img
-      src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-      alt="Google"
-      className="h-5 w-5"
-    />
-    Continue with Google
-  </button>
-</div>
+            <button
+              type="button"
+              onClick={googleLogin}
+              className="cursor-pointer mt-5 flex w-full items-center justify-center gap-3 rounded-md border border-[#EEE2DC] bg-white px-4 py-3 text-sm font-bold text-[#603A35] transition hover:bg-[#FAF5F1]"
+            >
+              <img
+                src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                alt="Google"
+                className="h-5 w-5"
+              />
+              Continue with Google
+            </button>
+          </div>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-1 text-xs text-[#8B7770]">
             <span>
-              {isLogin
-                ? "Don't have an account?"
-                : "Already have an account?"}
+              {isLogin ? "Don't have an account?" : "Already have an account?"}
             </span>
 
             <button
@@ -213,13 +207,12 @@ export default function Auth() {
 
             <h2 className="mt-4 text-4xl font-bold font-body leading-tight text-[#674039] font-heading">
               A Little Sweetness,
-              <br />
-              A Lot of Goodness.
+              <br />A Lot of Goodness.
             </h2>
 
             <p className="mt-4 text-sm leading-7 text-[#826B62]">
-              Discover the natural taste of Al-Nahal honey, carefully brought
-              to you with quality and care.
+              Discover the natural taste of Al-Nahal honey, carefully brought to
+              you with quality and care.
             </p>
 
             <div className="mt-9 space-y-6">
