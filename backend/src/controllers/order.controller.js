@@ -3,50 +3,92 @@ import orderModel from "../models/order.model.js";
 import userModel from "../models/user.model.js";
 import productModel from "../models/product.model.js";
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Guest cart comes from the request body: [{ productId, quantity }].
+// Merge duplicates and validate before touching the database.
+function parseGuestItems(rawItems) {
+  if (!Array.isArray(rawItems) || !rawItems.length) {
+    throw new Error("CART_EMPTY");
+  }
+
+  const merged = new Map();
+
+  for (const item of rawItems) {
+    const productId = item?.productId;
+    const quantity = Number(item?.quantity);
+
+    if (!mongoose.isValidObjectId(productId)) {
+      throw new Error("INVALID_ITEMS");
+    }
+
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      throw new Error("INVALID_ITEMS");
+    }
+
+    merged.set(productId, (merged.get(productId) || 0) + quantity);
+  }
+
+  return [...merged].map(([product, quantity]) => ({ product, quantity }));
+}
+
 export const createOrder = async (req, res) => {
+  const { fullName, phone, address, city } = req.body;
+  const isGuest = !req.user;
+
+  // Validate customer details
+  if (![fullName, phone, address, city].every(
+    (value) => typeof value === "string" && value.trim()
+  )) {
+    return res.status(400).json({
+      message: "Full name, phone, address and city are required.",
+    });
+  }
+
+  const guestEmail =
+    typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : "";
+
+  if (isGuest && !EMAIL_REGEX.test(guestEmail)) {
+    return res.status(400).json({
+      message: "A valid email is required so you can track your order later.",
+    });
+  }
+
   const session = await mongoose.startSession();
 
   try {
-    const { fullName, phone, address, city } = req.body;
-
-    // Validate customer details
-    if (![fullName, phone, address, city].every(
-      (value) => typeof value === "string" && value.trim()
-    )) {
-      return res.status(400).json({
-        message: "Full name, phone, address and city are required.",
-      });
-    }
-
     let createdOrder;
 
     await session.withTransaction(async () => {
-      const user = await userModel
-        .findById(req.user.id)
-        .session(session);
+      let user = null;
+      let cartItems;
 
-      if (!user) {
-        throw new Error("USER_NOT_FOUND");
-      }
+      if (isGuest) {
+        cartItems = parseGuestItems(req.body.items);
+      } else {
+        user = await userModel.findById(req.user.id).session(session);
 
-      if (!user.cart.length) {
-        throw new Error("CART_EMPTY");
+        if (!user) {
+          throw new Error("USER_NOT_FOUND");
+        }
+
+        if (!user.cart.length) {
+          throw new Error("CART_EMPTY");
+        }
+
+        cartItems = user.cart;
       }
 
       const items = [];
       let subtotal = 0;
 
-      for (const cartItem of user.cart) {
+      for (const cartItem of cartItems) {
         const product = await productModel
           .findById(cartItem.product)
           .session(session);
 
         if (!product) {
           throw new Error("PRODUCT_NOT_FOUND");
-        }
-
-        if (cartItem.quantity > product.stock) {
-          throw new Error(`INSUFFICIENT_STOCK:${product.name}`);
         }
 
         // Reserve/decrease stock only if enough remains.
@@ -63,6 +105,7 @@ export const createOrder = async (req, res) => {
           throw new Error(`INSUFFICIENT_STOCK:${product.name}`);
         }
 
+        // Price always comes from the database, never from the client.
         items.push({
           product: product._id,
           name: product.name,
@@ -81,7 +124,8 @@ export const createOrder = async (req, res) => {
       const orders = await orderModel.create(
         [
           {
-            user: user._id,
+            user: user?._id ?? null,
+            email: user ? user.email : guestEmail,
             items,
             shippingAddress: {
               fullName: fullName.trim(),
@@ -102,9 +146,11 @@ export const createOrder = async (req, res) => {
 
       createdOrder = orders[0];
 
-      // Empty the cart only after order creation succeeds.
-      user.cart = [];
-      await user.save({ session });
+      // Empty the saved cart only after order creation succeeds.
+      if (user) {
+        user.cart = [];
+        await user.save({ session });
+      }
     });
 
     return res.status(201).json({
@@ -120,6 +166,10 @@ export const createOrder = async (req, res) => {
 
     if (error.message === "CART_EMPTY") {
       return res.status(400).json({ message: "Your cart is empty." });
+    }
+
+    if (error.message === "INVALID_ITEMS") {
+      return res.status(400).json({ message: "Your cart has invalid items." });
     }
 
     if (error.message === "PRODUCT_NOT_FOUND") {
@@ -144,11 +194,22 @@ export const createOrder = async (req, res) => {
   }
 };
 
-// Get the logged-in user's own order history
+// Get the logged-in user's orders, including guest orders placed with the same email
 export const getMyOrders = async (req, res) => {
   try {
+    const user = await userModel.findById(req.user.id).select("email");
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found." });
+    }
+
     const orders = await orderModel
-      .find({ user: req.user.id })
+      .find({
+        $or: [
+          { user: user._id },
+          { user: null, email: user.email.toLowerCase() },
+        ],
+      })
       .sort({ createdAt: -1 });
 
     return res.status(200).json({

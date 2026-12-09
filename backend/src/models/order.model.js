@@ -3,10 +3,18 @@ import mongoose from "mongoose";
 
 const orderSchema = new mongoose.Schema(
   {
+    // null for guest orders
     user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "user",
-      required: true,
+      default: null,
+    },
+
+    // Guests track their order by logging in with this email later.
+    email: {
+      type: String,
+      trim: true,
+      lowercase: true,
     },
 
     items: [

@@ -9,13 +9,15 @@ import {
 
 import {
   verifyToken,
+  optionalAuth,
   adminOnly,
 } from "../middlewares/auth.middleware.js";
 
 const router = express.Router();
 
 // Customer routes
-router.post("/create", verifyToken, createOrder);
+// Anyone can place an order (guest or logged in); tracking needs login.
+router.post("/create", optionalAuth, createOrder);
 router.get("/my-orders", verifyToken, getMyOrders);
 
 // Admin routes

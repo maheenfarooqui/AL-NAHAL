@@ -12,15 +12,14 @@ function ProductCard({ product }) {
         addCartItem({
           productId: product._id,
           quantity: 1,
+          product,
         }),
       ).unwrap();
 
       toast.success(`${product.name} added to cart!`);
     } catch (error) {
       toast.error(
-        typeof error === "string"
-          ? error
-          : "Please log in to add products to your cart.",
+        typeof error === "string" ? error : "Could not add product to cart.",
       );
     }
   };

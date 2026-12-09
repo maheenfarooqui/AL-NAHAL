@@ -194,7 +194,8 @@ const AdminOrders = () => {
                       {order.shippingAddress?.fullName}
                     </p>
                     <p className="mt-1 text-sm text-gray-500">
-                      {order.user?.email || "Email unavailable"}
+                      {order.user?.email || order.email || "Email unavailable"}
+                      {!order.user && " (Guest)"}
                     </p>
                     <p className="mt-1 text-sm text-gray-500">
                       {order.shippingAddress?.phone}

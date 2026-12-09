@@ -51,15 +51,14 @@ const handleAddToCart = async () => {
       addCartItem({
         productId: product._id,
         quantity: quantity,
+        product,
       }),
     ).unwrap();
 
     toast.success(`${product.name} added to cart!`);
   } catch (error) {
     toast.error(
-      typeof error === "string"
-        ? error
-        : "Please log in to add products to your cart.",
+      typeof error === "string" ? error : "Could not add product to cart.",
     );
   }
 };

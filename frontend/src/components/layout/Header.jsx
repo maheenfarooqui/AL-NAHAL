@@ -7,8 +7,8 @@ import { toast } from "react-toastify";
 import { getCurrentUser, logoutUser } from "../../api/authApi/authApi";
 import { useDispatch } from "react-redux";
 import {
-  fetchCartFromServer,
-  clearCart,
+  initCart,
+  setGuestMode,
 } from "../../redux/features/cart/cartSlice";
 import logo from "../../assets/logo.gif";
 import menu from "../../assets/menu.png";
@@ -39,15 +39,17 @@ const Header = () => {
 
         setUser(response.user);
 
+        // Moves any guest cart items into the account, then loads the account cart.
         try {
-          await dispatch(fetchCartFromServer()).unwrap();
+          await dispatch(initCart({ loggedIn: true })).unwrap();
         } catch (cartError) {
           console.error("Cart fetch failed:", cartError);
         }
       } catch (error) {
         if (active) {
           setUser(null);
-          dispatch(clearCart());
+          // Guests keep their cart in the browser.
+          dispatch(initCart({ loggedIn: false }));
         }
       } finally {
         if (active) {
@@ -68,7 +70,7 @@ const Header = () => {
     try {
       await logoutUser();
 
-      dispatch(clearCart());
+      dispatch(setGuestMode());
       setUser(null);
       setIsMenuOpen(false);
 

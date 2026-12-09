@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { ShoppingCart, X, Trash2, Plus, Minus, CheckCircle } from "lucide-react";
 import { toast } from "react-toastify";
+import { Link } from "react-router-dom";
 import shoppingBag from "../../assets/cart.png"
 
 import {
@@ -12,9 +13,18 @@ import {
   removeCartItem,
   updateCartItem,
   clearCart,
+  selectIsGuest,
 } from "../../redux/features/cart/cartSlice";
 
 import { createOrder } from "../../api/orderApi/orderApi";
+
+const emptyCustomer = {
+  fullName: "",
+  phone: "",
+  email: "",
+  address: "",
+  city: "",
+};
 
 function FloatingCart() {
   const dispatch = useDispatch();
@@ -22,17 +32,14 @@ function FloatingCart() {
   const cartCount = useSelector(selectCartCount);
   const cartItems = useSelector(selectCartItems);
   const cartTotal = useSelector(selectCartTotal);
+  const isGuest = useSelector(selectIsGuest);
 
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [placedOrder, setPlacedOrder] = useState(null);
+  const [placedAsGuest, setPlacedAsGuest] = useState(false);
 
-  const [customer, setCustomer] = useState({
-    fullName: "",
-    phone: "",
-    address: "",
-    city: "",
-  });
+  const [customer, setCustomer] = useState(emptyCustomer);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -54,18 +61,29 @@ function FloatingCart() {
     try {
       setIsSubmitting(true);
 
-      const response = await createOrder(customer);
+      const { email, ...details } = customer;
 
-      // Backend has already saved the order and cleared the database cart.
+      // Logged-in users: backend reads the cart from the account.
+      // Guests: send the browser cart items and an email for tracking later.
+      const payload = isGuest
+        ? {
+            ...details,
+            email,
+            items: cartItems.map((item) => ({
+              productId: item._id,
+              quantity: item.quantity,
+            })),
+          }
+        : details;
+
+      const response = await createOrder(payload);
+
+      // Order is saved; empty the cart (database cart is cleared by the backend).
       dispatch(clearCart());
 
       setPlacedOrder(response.order);
-      setCustomer({
-        fullName: "",
-        phone: "",
-        address: "",
-        city: "",
-      });
+      setPlacedAsGuest(isGuest);
+      setCustomer(emptyCustomer);
 
       toast.success("Your order has been placed successfully!");
     } catch (error) {
@@ -130,6 +148,40 @@ function FloatingCart() {
               <p className="mt-3 text-sm text-gray-600">Payment Method</p>
               <p className="font-semibold">Cash on Delivery</p>
             </div>
+
+            <p className="mt-4 text-sm text-gray-600">
+              {placedAsGuest ? (
+                <>
+                  Want to track this order?{" "}
+                  <Link
+                    to="/auth"
+                    onClick={() => {
+                      setPlacedOrder(null);
+                      setIsOpen(false);
+                    }}
+                    className="font-semibold text-[#EB6D2F] underline"
+                  >
+                    Log in or sign up
+                  </Link>{" "}
+                  with <span className="font-semibold">{placedOrder.email}</span>.
+                </>
+              ) : (
+                <>
+                  Track it anytime from{" "}
+                  <Link
+                    to="/my-orders"
+                    onClick={() => {
+                      setPlacedOrder(null);
+                      setIsOpen(false);
+                    }}
+                    className="font-semibold text-[#EB6D2F] underline"
+                  >
+                    My Orders
+                  </Link>
+                  .
+                </>
+              )}
+            </p>
 
             <button
               type="button"
@@ -316,6 +368,28 @@ function FloatingCart() {
                     className="w-full rounded-lg border border-gray-300 bg-white px-3 py-3 outline-none focus:border-[#EB6D2F]"
                   />
                 </div>
+
+                {isGuest && (
+                  <div>
+                    <label htmlFor="email" className="mb-1 block text-sm font-medium text-[#4D5159]">
+                      Email
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      value={customer.email}
+                      onChange={handleChange}
+                      placeholder="you@example.com"
+                      required
+                      className="w-full rounded-lg border border-gray-300 bg-white px-3 py-3 outline-none focus:border-[#EB6D2F]"
+                    />
+                    <p className="mt-1 text-xs text-gray-500">
+                      To track your order later, log in or sign up with this email.
+                    </p>
+                  </div>
+                )}
 
                 <div>
                   <label htmlFor="address" className="mb-1 block text-sm font-medium text-[#4D5159]">

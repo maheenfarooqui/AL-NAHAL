@@ -25,6 +25,21 @@ export function verifyToken(req, res, next) {
 }
 
 
+// Like verifyToken, but lets guests through. Sets req.user only when a valid token exists.
+export function optionalAuth(req, res, next) {
+  const token = req.cookies?.token;
+
+  if (token) {
+    try {
+      req.user = jwt.verify(token, process.env.JWTSECRECT_KEY);
+    } catch {
+      req.user = undefined;
+    }
+  }
+
+  next();
+}
+
 export function adminOnly(req, res, next) {
   if (req.user?.role !== "admin") {
     return res.status(403).json({
