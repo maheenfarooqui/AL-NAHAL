@@ -17,7 +17,7 @@ const products = [
   {
     name: "Sidr (Beri) Honey",
     slug: "sidr-beri-honey",
-    price: 2400,
+    price: 3000,
     weight: "500g",
     image: "bottle1.png",
     stock: 15,
@@ -27,22 +27,22 @@ const products = [
   {
     name: "Acacia (Phulai) Honey",
     slug: "acacia-phulai-honey",
-    price: 1300,
+    price: 1150,
     weight: "500g",
-    image: "bottle2.png",
+    image: "bottle3.png",
     stock: 20,
     description:
       "Light golden honey harvested from Phulai (Acacia) blossoms in the Potohar and Kohat regions. Mild, delicate and floral in taste, it stays liquid for a long time and is low in sugar crystallisation. Perfect for tea, breakfast and for kids. 100% natural and free from added sugar.",
   },
   {
-    name: "Kalonji (Black Seed) Honey",
-    slug: "kalonji-black-seed-honey",
-    price: 1800,
+    name: "Ajwain (Carom Flower) Honey",
+    slug: "ajwain-carom-flower-honey",
+    price: 1950,
     weight: "500g",
-    image: "bottle3.png",
+    image: "bottle2.png",
     stock: 12,
     description:
-      "Dark, bold honey produced by bees foraging on Kalonji (Nigella sativa) flowers. It has a strong, slightly bitter herbal aftertaste and is valued in Tibb-e-Nabawi for supporting immunity, respiratory health and overall wellness. Take one spoon daily with warm water.",
+      "Golden amber honey collected from the white blossoms of Ajwain (carom) fields in Punjab. It has a warm, slightly spicy herbal aroma with a rich sweetness. Traditionally used to support digestion, relieve gas and bloating, and soothe coughs and colds. 100% pure, raw and unprocessed.",
   },
   {
     name: "Orange Blossom (Kinnow) Honey",
@@ -55,9 +55,9 @@ const products = [
       "Bright amber honey collected from the citrus orchards of Sargodha during the Kinnow and Malta blossom season. Sweet, fruity and with a fresh citrus aroma, it is the best match for toast, pancakes, lemon water and desserts.",
   },
   {
-    name: "Wildflower (Multiflora) Honey",
-    slug: "wildflower-multiflora-honey",
-    price: 1000,
+    name: "Wildflower (Freebees) Honey",
+    slug: "wildflower-freebees-honey",
+    price: 3000,
     weight: "500g",
     image: "bottle5.png",
     stock: 25,

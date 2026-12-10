@@ -19,7 +19,6 @@ async function fetchProduct(req, res) {
 }
 
 async function addProduct(req, res) {
-  console.log(req.file);
 
   try {
     if (!req.file) {
@@ -27,9 +26,6 @@ async function addProduct(req, res) {
         message: "Image is required",
       });
     }
-    console.log("1. CREATE PRODUCT API CALLED");
-    console.log("2. Request body:", req.body);
-    console.log("3. Image received:", !!req.file);
 
     const { name, slug, price, weight, description, stock } = req.body;
 
@@ -47,7 +43,6 @@ async function addProduct(req, res) {
         message: "All product fields are required",
       });
     }
-    console.log("4. Checking existing slug:", slug);
 
     const parsedPrice = Number(price);
     const parsedStock = Number(stock);
@@ -65,7 +60,6 @@ async function addProduct(req, res) {
     }
 
     const existingProduct = await productModel.findOne({ slug });
-    console.log("5. Existing product:", existingProduct);
     if (existingProduct) {
       return res.status(409).json({
         message: "A product with this slug already exists",
@@ -77,10 +71,6 @@ async function addProduct(req, res) {
       req.file.originalname,
     );
 
-    console.log("6. Uploading image...");
-    console.log("7. uploadFile returned:", uploadImage);
-    console.log("8. Image URL:", uploadImage.url);
-    console.log("9. Creating product in MongoDB...");
     const product = await productModel.create({
       name,
       slug,
@@ -90,20 +80,12 @@ async function addProduct(req, res) {
       stock: parsedStock,
       image: uploadImage.url,
     });
-    console.log("10. MongoDB CREATE SUCCESS:", product._id);
-    console.log("7. Image uploaded:", uploadImage.url);
-    console.log("8. Creating product in MongoDB...");
-    console.log("9. PRODUCT CREATED:", product);
     res.status(201).json({
       message: "Product added successfully",
       product,
     });
   } catch (error) {
-    console.error("CREATE FAILED:", error.message);
-    console.error("ERROR CODE:", error.code);
-    console.error("KEY PATTERN:", error.keyPattern);
-    console.error("KEY VALUE:", error.keyValue);
-    console.error("STACK:", error.stack);
+    console.error("Create product error:", error);
     res.status(500).json({
       message: "Failed to create product",
       error: error.message,

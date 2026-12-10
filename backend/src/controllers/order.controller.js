@@ -174,7 +174,7 @@ export const createOrder = async (req, res) => {
 
     if (error.message === "PRODUCT_NOT_FOUND") {
       return res.status(404).json({
-        message: "A product in your cart no longer exists.",
+        message: "A product in your cart no longer exists. Please refresh the page and try again.",
       });
     }
 
@@ -197,19 +197,26 @@ export const createOrder = async (req, res) => {
 // Get the logged-in user's orders, including guest orders placed with the same email
 export const getMyOrders = async (req, res) => {
   try {
-    const user = await userModel.findById(req.user.id).select("email");
+    const user = await userModel.findById(req.user.id).select("email googleId");
 
     if (!user) {
       return res.status(404).json({ message: "User not found." });
     }
 
     const orders = await orderModel
-      .find({
-        $or: [
-          { user: user._id },
-          { user: null, email: user.email.toLowerCase() },
-        ],
-      })
+      .find(
+        // Guest orders are matched by email only when the account's email is
+        // verified (Google login). Password signups don't verify the email, so
+        // anyone could otherwise sign up with someone else's email to see their orders.
+        user.googleId
+          ? {
+              $or: [
+                { user: user._id },
+                { user: null, email: user.email.toLowerCase() },
+              ],
+            }
+          : { user: user._id }
+      )
       .sort({ createdAt: -1 });
 
     return res.status(200).json({
@@ -245,43 +252,78 @@ export const getAllOrders = async (req, res) => {
 };
 
 export const updateOrderStatus = async (req, res) => {
+  const { status } = req.body;
+
+  const allowedStatuses = [
+    "PLACED",
+    "CONFIRMED",
+    "PROCESSING",
+    "SHIPPED",
+    "DELIVERED",
+    "CANCELLED",
+  ];
+
+  if (!allowedStatuses.includes(status)) {
+    return res.status(400).json({
+      message: "Invalid order status.",
+    });
+  }
+
+  if (!mongoose.isValidObjectId(req.params.id)) {
+    return res.status(400).json({ message: "Invalid order ID." });
+  }
+
+  const session = await mongoose.startSession();
+
   try {
-    const { status } = req.body;
+    let updatedOrder;
 
-    const allowedStatuses = [
-      "PLACED",
-      "CONFIRMED",
-      "PROCESSING",
-      "SHIPPED",
-      "DELIVERED",
-      "CANCELLED",
-    ];
+    await session.withTransaction(async () => {
+      // Only orders that are not cancelled yet can change. Doing the check inside
+      // the update makes it atomic, so stock can never be restored twice.
+      updatedOrder = await orderModel.findOneAndUpdate(
+        { _id: req.params.id, orderStatus: { $ne: "CANCELLED" } },
+        { $set: { orderStatus: status } },
+        { new: true, session }
+      );
 
-    if (!allowedStatuses.includes(status)) {
-      return res.status(400).json({
-        message: "Invalid order status.",
-      });
-    }
+      if (!updatedOrder) {
+        const exists = await orderModel.exists({ _id: req.params.id }).session(session);
+        throw new Error(exists ? "ALREADY_CANCELLED" : "ORDER_NOT_FOUND");
+      }
 
-    const order = await orderModel.findById(req.params.id);
-
-    if (!order) {
-      return res.status(404).json({
-        message: "Order not found.",
-      });
-    }
-
-    order.orderStatus = status;
-    await order.save();
+      // Cancelling puts the items back in stock.
+      if (status === "CANCELLED") {
+        for (const item of updatedOrder.items) {
+          await productModel.updateOne(
+            { _id: item.product },
+            { $inc: { stock: item.quantity } },
+            { session }
+          );
+        }
+      }
+    });
 
     return res.status(200).json({
       message: "Order status updated successfully.",
-      order,
+      order: updatedOrder,
     });
   } catch (error) {
+    if (error.message === "ORDER_NOT_FOUND") {
+      return res.status(404).json({ message: "Order not found." });
+    }
+
+    if (error.message === "ALREADY_CANCELLED") {
+      return res.status(400).json({
+        message: "This order is cancelled and can no longer be changed.",
+      });
+    }
+
     console.error("Update order status error:", error);
     return res.status(500).json({
       message: "Unable to update order status.",
     });
+  } finally {
+    await session.endSession();
   }
 };

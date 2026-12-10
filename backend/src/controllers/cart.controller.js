@@ -96,6 +96,18 @@ async function fetchCart(req, res) {
       });
     }
 
+    // Remove products that were deleted by the admin. Otherwise they stay hidden
+    // in the cart and block checkout with "product no longer exists".
+    const validItems = user.cart.filter((item) => item.product);
+
+    if (validItems.length !== user.cart.length) {
+      await userModel.updateOne(
+        { _id: user._id },
+        { $pull: { cart: { product: { $nin: validItems.map((item) => item.product._id) } } } },
+      );
+      user.cart = validItems;
+    }
+
     return res.status(200).json({
       message: "Cart fetched successfully",
       cart: user.cart,

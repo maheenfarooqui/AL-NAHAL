@@ -4,12 +4,73 @@ import dotenv from "dotenv";
 import bcrypt from "bcrypt"
 
 dotenv.config();
+
+// Vercel sets VERCEL=1 at runtime, so live always counts as production.
+const isProduction = process.env.NODE_ENV === "production" || Boolean(process.env.VERCEL);
+
+// Frontend and backend are on different Vercel domains, so in production the
+// cookie must be SameSite=None + Secure to be sent cross-site.
+// clearCookie must use the SAME options, otherwise the browser keeps the cookie.
+const cookieOptions = {
+  httpOnly: true,
+  secure: isProduction,
+  sameSite: isProduction ? "none" : "lax",
+  path: "/",
+};
+
+const FRONTEND_URL = (process.env.FRONTEND_URL || "http://localhost:5173").replace(/\/$/, "");
+
+function setTokenCookie(res, token) {
+  res.cookie("token", token, {
+    ...cookieOptions,
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+  });
+}
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const TOKEN_EXPIRY = "7d";
+// Case-insensitive match so older accounts saved with capital letters still work.
+const CASE_INSENSITIVE = { locale: "en", strength: 2 };
+
+// Only accept plain strings from the request body. Objects like {"$ne": null}
+// would otherwise be treated as MongoDB operators (NoSQL injection).
+const asString = (value) => (typeof value === "string" ? value.trim() : "");
+
+function signToken(user) {
+  return jwt.sign(
+    { id: user._id, role: user.role },
+    process.env.JWTSECRECT_KEY,
+    { expiresIn: TOKEN_EXPIRY },
+  );
+}
+
 async function registerUser(req, res) {
   try {
-    const { username, email, password, role } = req.body;
-    const userAlreadyExists = await userModel.findOne({
-      $or: [{ username }, { email }],
-    });
+    // Never take `role` from the request: everyone who signs up is a normal user.
+    // Admins are set directly in the database.
+    const username = asString(req.body.username);
+    const email = asString(req.body.email).toLowerCase();
+    const password = typeof req.body.password === "string" ? req.body.password : "";
+
+    if (username.length < 3 || username.length > 30) {
+      return res.status(400).json({
+        message: "Name must be between 3 and 30 characters.",
+      });
+    }
+
+    if (!EMAIL_REGEX.test(email)) {
+      return res.status(400).json({ message: "Please enter a valid email." });
+    }
+
+    if (password.length < 6 || password.length > 72) {
+      return res.status(400).json({
+        message: "Password must be between 6 and 72 characters.",
+      });
+    }
+
+    const userAlreadyExists = await userModel
+      .findOne({ $or: [{ username }, { email }] })
+      .collation(CASE_INSENSITIVE);
 
     if (userAlreadyExists) {
       return res.status(409).json({
@@ -23,53 +84,48 @@ async function registerUser(req, res) {
       username,
       email,
       password: hash,
-      role,
+      role: "user",
     });
-    const token = jwt.sign(
-      {
-        id: user._id,
-        role: user.role,
-      },
-      process.env.JWTSECRECT_KEY,
-    );
-    res.cookie("token", token, {
-  httpOnly: true,
-  secure: true,
-  sameSite: "none",
-  path: "/",
-  maxAge: 7 * 24 * 60 * 60 * 1000,
-});
-    res.status(201).json({ message: "User created sucessfully", user, token });
+
+    setTokenCookie(res, signToken(user));
+    // Do not send the password hash back; the token is already in an httpOnly cookie.
+    const { password: _password, ...safeUser } = user.toObject();
+    res.status(201).json({ message: "User created sucessfully", user: safeUser });
   } catch (error) {
     res.status(500).json({ message: "Internal server error" });
   }
 }
 
 async function loginUser(req, res) {
+  // Same message for "no user" and "wrong password" so attackers
+  // cannot find out which emails are registered.
+  const invalid = () =>
+    res.status(401).json({ message: "Invalid email or password" });
+
   try {
-    const { username, email, password, role } = req.body;
-    const user = await userModel.findOne({
-      $or: [{ username }, { email }],
-    });
-    if (!user) {
-      return res.status(409).json({
-        message: "User Not Found",
-      });
+    const email = asString(req.body.email).toLowerCase();
+    const username = asString(req.body.username);
+    const password = typeof req.body.password === "string" ? req.body.password : "";
+
+    if ((!email && !username) || !password) {
+      return invalid();
     }
+
+    const user = await userModel
+      .findOne(email ? { email } : { username })
+      .collation(CASE_INSENSITIVE);
+
+    // Google-only accounts have no password.
+    if (!user || !user.password) {
+      return invalid();
+    }
+
     const isPasswordValid = await bcrypt.compare(password, user.password);
     if (!isPasswordValid) {
-      return res.status(401).json({
-        message: "Invalid password",
-      });
+      return invalid();
     }
-    const token = jwt.sign(
-      {
-        id: user._id,
-        role: user.role,
-      },
-      process.env.JWTSECRECT_KEY,
-    );
-    res.cookie("token", token);
+
+    setTokenCookie(res, signToken(user));
     res.status(201).json({ message: "User logIn sucessfully" });
   } catch (error) {
     res.status(500).json({ message: "Internal server error" });
@@ -78,7 +134,7 @@ async function loginUser(req, res) {
 
 async function logoutUser(req,res){
  try {
-    res.clearCookie("token");
+    res.clearCookie("token", cookieOptions);
 
     return res.status(200).json({
       success: true,
@@ -136,24 +192,16 @@ async function googleAuthCallback(req, res) {
     const user = req.user;
 
     if (!user) {
-      return res.redirect("http://localhost:5173/login");
+      return res.redirect(`${FRONTEND_URL}/auth`);
     }
 
-    const token = jwt.sign(
-      {
-        id: user._id,
-        role: user.role,
-      },
-      process.env.JWTSECRECT_KEY
-    );
+    setTokenCookie(res, signToken(user));
 
-    res.cookie("token", token);
-
-    return res.redirect("http://localhost:5173/");
+    return res.redirect(`${FRONTEND_URL}/`);
   } catch (error) {
     console.log("Google Auth Error:", error);
 
-    return res.redirect("http://localhost:5173/login");
+    return res.redirect(`${FRONTEND_URL}/auth`);
   }
 }
 

@@ -21,6 +21,11 @@ const faqs = [
       "We offer Cash on Delivery for your convenience. Available payment methods will be confirmed during checkout.",
   },
   {
+    question: "Do you charge for delivery?",
+    answer:
+      "Yes, delivery charges are applicable according to your area. Our team will confirm the exact delivery charges on call before your order is dispatched.",
+  },
+  {
     question: "Why does the assortment change sometimes?",
     answer:
       "Our honey selection can change depending on seasonal availability, harvests, and stock. This helps us offer honey varieties as they become available.",

@@ -12,12 +12,13 @@ import {
   optionalAuth,
   adminOnly,
 } from "../middlewares/auth.middleware.js";
+import { orderLimiter } from "../middlewares/rateLimit.middleware.js";
 
 const router = express.Router();
 
 // Customer routes
 // Anyone can place an order (guest or logged in); tracking needs login.
-router.post("/create", optionalAuth, createOrder);
+router.post("/create", orderLimiter, optionalAuth, createOrder);
 router.get("/my-orders", verifyToken, getMyOrders);
 
 // Admin routes

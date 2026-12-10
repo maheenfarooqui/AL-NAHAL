@@ -1,4 +1,4 @@
-import postModel from "../models/user.model.js";
+import postModel from "../models/post.model.js";
 
 async function post(req, res) {
   try {

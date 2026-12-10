@@ -26,5 +26,7 @@ export const getCurrentUser = async () => {
 };
 // Google Login
 export const googleLogin = () => {
-  window.location.href = "http://localhost:3000/api/auth/google";
+  // Must be a full page redirect to the backend (same base URL as axios).
+  const apiUrl = (import.meta.env.VITE_API_URL || "/api").replace(/\/$/, "");
+  window.location.href = `${apiUrl}/auth/google`;
 };

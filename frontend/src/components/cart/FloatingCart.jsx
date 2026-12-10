@@ -144,6 +144,9 @@ function FloatingCart() {
               <p className="font-bold text-[#EB6D2F]">
                 Rs. {placedOrder.totalAmount?.toLocaleString("en-PK")}
               </p>
+              <p className="text-xs text-gray-500">
+                + Delivery charges (according to your area, confirmed on call)
+              </p>
 
               <p className="mt-3 text-sm text-gray-600">Payment Method</p>
               <p className="font-semibold">Cash on Delivery</p>
@@ -161,7 +164,7 @@ function FloatingCart() {
                     }}
                     className="font-semibold text-[#EB6D2F] underline"
                   >
-                    Log in or sign up
+                    Continue with Google
                   </Link>{" "}
                   with <span className="font-semibold">{placedOrder.email}</span>.
                 </>
@@ -386,7 +389,7 @@ function FloatingCart() {
                       className="w-full rounded-lg border border-gray-300 bg-white px-3 py-3 outline-none focus:border-[#EB6D2F]"
                     />
                     <p className="mt-1 text-xs text-gray-500">
-                      To track your order later, log in or sign up with this email.
+                      To track your order later, use "Continue with Google" with this email.
                     </p>
                   </div>
                 )}
@@ -435,6 +438,10 @@ function FloatingCart() {
                   Rs. {cartTotal.toLocaleString("en-PK")}
                 </span>
               </div>
+              <p className="-mt-2 mb-4 text-xs text-gray-500">
+                Delivery charges are applicable according to your area and will
+                be confirmed on call before dispatch.
+              </p>
 
               <button
                 type="submit"

@@ -14,18 +14,22 @@ passport.use(
     },
     async (accessToken, refreshToken, profile, done) => {
       try {
-        const email = profile.emails?.[0]?.value;
+        const googleEmail = profile.emails?.[0];
+        const email = googleEmail?.value?.toLowerCase();
 
-        if (!email) {
+        // Only trust emails Google has verified.
+        if (!email || googleEmail.verified === false) {
           return done(null, false);
         }
 
-        let user = await userModel.findOne({
-          $or: [
-            { googleId: profile.id },
-            { email: email },
-          ],
-        });
+        let user = await userModel
+          .findOne({
+            $or: [
+              { googleId: profile.id },
+              { email: email },
+            ],
+          })
+          .collation({ locale: "en", strength: 2 });
 
         if (!user) {
           user = await userModel.create({
@@ -35,8 +39,13 @@ passport.use(
             avatar: profile.photos?.[0]?.value,
           });
         } else if (!user.googleId) {
+          // Signup does not verify emails, so this password account may have been
+          // created by someone else using this person's email. Google has now proved
+          // who owns the email, so remove the old password: from now on only the
+          // real owner (via Google) can log in.
           user.googleId = profile.id;
           user.avatar = profile.photos?.[0]?.value;
+          user.password = undefined;
           await user.save();
         }
 

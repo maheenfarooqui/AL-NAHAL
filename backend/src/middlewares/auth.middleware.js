@@ -1,6 +1,6 @@
-
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
+import userModel from "../models/user.model.js";
 
 dotenv.config();
 
@@ -40,12 +40,22 @@ export function optionalAuth(req, res, next) {
   next();
 }
 
-export function adminOnly(req, res, next) {
-  if (req.user?.role !== "admin") {
+// Checks the role in the database, not the one inside the token,
+// so removing someone's admin role takes effect immediately.
+export async function adminOnly(req, res, next) {
+  try {
+    const user = await userModel.findById(req.user?.id).select("role");
+
+    if (user?.role !== "admin") {
+      return res.status(403).json({
+        message: "Forbidden. Admin access required.",
+      });
+    }
+
+    next();
+  } catch {
     return res.status(403).json({
       message: "Forbidden. Admin access required.",
     });
   }
-
-  next();
 }

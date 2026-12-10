@@ -9,11 +9,12 @@ import {
 } from "../controllers/auth.controller.js";
 
 import { verifyToken } from "../middlewares/auth.middleware.js";
+import { loginLimiter, registerLimiter } from "../middlewares/rateLimit.middleware.js";
 
 const router = express.Router();
 
-router.post("/register", registerUser);
-router.post("/login", loginUser);
+router.post("/register", registerLimiter, registerUser);
+router.post("/login", loginLimiter, loginUser);
 router.post("/logout", logoutUser);
 router.get("/me", verifyToken, currentUser);
 router.get(
@@ -27,6 +28,7 @@ router.get(
   "/google/callback",
   passport.authenticate("google", {
     session: false,
+    failureRedirect: `${(process.env.FRONTEND_URL || "http://localhost:5173").replace(/\/$/, "")}/auth`,
   }),
   googleAuthCallback
 );

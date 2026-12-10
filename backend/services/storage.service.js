@@ -1,3 +1,4 @@
+import path from "node:path";
 import ImageKit from "@imagekit/nodejs";
 import dotenv from "dotenv";
 
@@ -7,28 +8,27 @@ const client = new ImageKit({
   privateKey: process.env.IMAGEKIT_KEY,
 });
 
+const ALLOWED_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"];
 
-async function uploadFile(buffer) {
+// Keep the real extension (png stays png); fall back to .jpg for anything unexpected.
+function getExtension(originalName = "") {
+  const ext = path.extname(originalName).toLowerCase();
+  return ALLOWED_EXTENSIONS.includes(ext) ? ext : ".jpg";
+}
+
+async function uploadFile(buffer, originalName) {
   try {
-    console.log("UPLOAD 1: Starting ImageKit upload");
-    console.log("UPLOAD 2: Buffer size:", buffer?.length);
-
     const response = await client.files.upload({
       file: buffer.toString("base64"),
-      fileName: "image" + Date.now() + ".jpg",
+      fileName: `image${Date.now()}${getExtension(originalName)}`,
       folder: "products",
     });
 
-    console.log("UPLOAD 3: ImageKit response received");
-    console.log("UPLOAD 4: Uploaded URL:", response.url);
-
     return response;
   } catch (error) {
-    console.error("IMAGEKIT UPLOAD ERROR:", error);
+    console.error("ImageKit upload error:", error);
     throw error;
   }
 }
-
-
 
 export default uploadFile;

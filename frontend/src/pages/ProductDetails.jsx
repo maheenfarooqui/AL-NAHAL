@@ -142,6 +142,9 @@ const handleAddToCart = async () => {
             <p className="mt-6 text-2xl font-bold text-[#F36B32]">
               Rs. {Number(product.price).toLocaleString("en-PK")}
             </p>
+            <p className="mt-1 text-sm text-[#8A6A64]">
+              Delivery charges applicable according to area.
+            </p>
 
             <div className="my-7 border-t border-[#EDE2DC]" />
 
