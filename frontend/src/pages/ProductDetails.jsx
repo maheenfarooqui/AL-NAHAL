@@ -8,6 +8,7 @@ import { toast } from "react-toastify";
 import { addCartItem } from "../redux/features/cart/cartSlice";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
+import { sizedImage } from "../utils/imageUrl";
 
 // Header is fixed, so the content gets top padding to start below it.
 function PageShell({ children }) {
@@ -108,7 +109,7 @@ const handleAddToCart = async () => {
           <h2 className="text-2xl font-bold text-[#603A35]">
             Product not found
           </h2>
-          <p className="mt-3 text-sm text-[#8B7770]">
+          <p className="mt-3 text-sm text-[#7A6A60]">
             {error || "This product may no longer be available."}
           </p>
           <Link
@@ -124,7 +125,7 @@ const handleAddToCart = async () => {
   }
 
   const stock = Number(product.stock) || 0;
-  const imageUrl = product.image;
+  const imageUrl = sizedImage(product.image, 960);
 
   return (
     <PageShell>
@@ -132,7 +133,7 @@ const handleAddToCart = async () => {
       <div className="mx-auto max-w-6xl">
         <Link
           to="/products"
-          className="inline-flex items-center gap-2 text-sm text-[#8B7770] transition hover:text-[#F36B32]"
+          className="inline-flex items-center gap-2 text-sm text-[#7A6A60] transition hover:text-[#F36B32]"
         >
           <span>←</span> Back to Store
         </Link>
@@ -147,7 +148,7 @@ const handleAddToCart = async () => {
                 className="h-full max-h-[480px] w-full object-contain"
               />
             ) : (
-              <p className="text-sm text-[#8B7770]">No image available</p>
+              <p className="text-sm text-[#7A6A60]">No image available</p>
             )}
           </div>
 
@@ -155,7 +156,7 @@ const handleAddToCart = async () => {
           <div className="flex flex-col justify-center py-2 sm:py-5">
             <p
               className={`mb-3 text-sm font-medium ${
-                stock > 0 ? "text-green-700" : "text-red-600"
+                stock > 0 ? "text-green-700" : "text-red-700"
               }`}
             >
               {stock > 0 ? "● In stock" : "● Out of stock"}
@@ -166,7 +167,7 @@ const handleAddToCart = async () => {
             </h1>
 
             {product.slug && (
-              <p className="mt-3 text-sm text-[#8B7770]">
+              <p className="mt-3 text-sm text-[#7A6A60]">
                 Product: {product.slug}
               </p>
             )}
@@ -216,12 +217,12 @@ const handleAddToCart = async () => {
                 Product Description
               </p>
 
-              <p className="mt-5 whitespace-pre-line text-sm leading-7 text-[#8B7770] sm:text-base">
+              <p className="mt-5 whitespace-pre-line text-sm leading-7 text-[#7A6A60] sm:text-base">
                 {product.description}
               </p>
 
               {product.weight && (
-                <p className="mt-5 text-sm text-[#8B7770]">
+                <p className="mt-5 text-sm text-[#7A6A60]">
                   <span className="font-semibold text-[#603A35]">
                     Weight:
                   </span>{" "}
@@ -229,7 +230,7 @@ const handleAddToCart = async () => {
                 </p>
               )}
 
-              <p className="mt-3 text-sm text-[#8B7770]">
+              <p className="mt-3 text-sm text-[#7A6A60]">
                 <span className="font-semibold text-[#603A35]">
                   Availability:
                 </span>{" "}
@@ -248,7 +249,7 @@ const handleAddToCart = async () => {
               </h2>
               <Link
                 to="/products"
-                className="text-sm font-semibold text-[#EB6D2F] transition hover:text-[#EDAC1D]"
+                className="text-sm font-semibold text-[#B84A14] transition hover:text-[#EDAC1D]"
               >
                 See all products →
               </Link>

@@ -1,16 +1,35 @@
 import api from "../axios";
 
-export const getProducts = async () => {
-  const response = await api.get("/product/fetch");
-  return response.data;
+// The product list is shared by Home, Store and Product pages. Keep one copy
+// for a minute so moving between pages does not refetch it every time.
+const CACHE_MS = 60 * 1000;
+let productsCache = null; // { promise, time }
+
+export const getProducts = ({ fresh = false } = {}) => {
+  const isValid = productsCache && Date.now() - productsCache.time < CACHE_MS;
+
+  if (fresh || !isValid) {
+    const promise = api.get("/product/fetch").then((response) => response.data);
+    productsCache = { promise, time: Date.now() };
+    // A failed request must not stay cached.
+    promise.catch(() => {
+      if (productsCache?.promise === promise) productsCache = null;
+    });
+  }
+
+  return productsCache.promise;
 };
 
+const clearProductsCache = () => {
+  productsCache = null;
+};
 
 // Get single product by ID
 export const getProductById = async (id) => {
   const response = await api.get(`/product/fetch/${id}`);
   return response.data;
 };
+
 // Add new product
 export const addProduct = async (formData) => {
   const response = await api.post("/product/create", formData, {
@@ -19,6 +38,7 @@ export const addProduct = async (formData) => {
     },
   });
 
+  clearProductsCache();
   return response.data;
 };
 
@@ -30,11 +50,13 @@ export const updateProduct = async (id, formData) => {
     },
   });
 
+  clearProductsCache();
   return response.data;
 };
 
 // Delete product
 export const deleteProduct = async (id) => {
   const response = await api.delete(`/product/delete/${id}`);
+  clearProductsCache();
   return response.data;
 };

@@ -1,7 +1,8 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import honeyImage from "../../assets/honey-faq.webp"
+import honeyImage from "../../assets/honey-faq.webp";
+import honeyImageSmall from "../../assets/honey-faq-450.webp";
 import HoneyAnim from "../layout/HoneyAnim";
 
 const faqs = [
@@ -40,8 +41,12 @@ export default function FAQ() {
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
         {/* Left: Honey Image */}
         <div className="flex items-center justify-center">
-          <img
+          <img loading="lazy" decoding="async"
             src={honeyImage}
+            srcSet={`${honeyImageSmall} 450w, ${honeyImage} 900w`}
+            sizes="(min-width: 1024px) 600px, calc(100vw - 40px)"
+            width="900"
+            height="1000"
             alt="Golden honeycomb with a wooden honey dipper"
             className="h-auto w-full max-w-[600px] object-contain"
           />
@@ -50,7 +55,7 @@ export default function FAQ() {
         {/* Right: FAQ Content */}
        
 <div className="w-full">
-  <span className="mb-4 block font-body text-sm font-bold tracking-wider text-[#EB6D2F]">
+  <span className="mb-4 block font-body text-sm font-bold tracking-wider text-[#B84A14]">
     FAQ
   </span>
 
@@ -76,14 +81,14 @@ export default function FAQ() {
             type="button"
             onClick={() => setActiveIndex(isOpen ? null : index)}
             aria-expanded={isOpen}
-            className="flex w-full items-center justify-between gap-4 py-5 text-left text-lg font-bold text-[#603b36] transition-colors hover:text-[#EB6D2F] sm:text-xl"
+            className="flex w-full items-center justify-between gap-4 py-5 text-left text-lg font-bold text-[#603b36] transition-colors hover:text-[#B84A14] sm:text-xl"
           >
             <span>{faq.question}</span>
 
             <ChevronDown
               size={23}
               className={`shrink-0 transition-transform duration-300 ${
-                isOpen ? "rotate-180 text-[#EB6D2F]" : ""
+                isOpen ? "rotate-180 text-[#B84A14]" : ""
               }`}
             />
           </button>

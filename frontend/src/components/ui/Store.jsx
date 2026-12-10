@@ -12,7 +12,9 @@ function Store() {
     const track = trackRef.current;
     if (!track) return;
 
-    let animationFrame;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let animationFrame = null;
     let paused = false;
 
     const move = () => {
@@ -27,7 +29,16 @@ function Store() {
       animationFrame = requestAnimationFrame(move);
     };
 
-    animationFrame = requestAnimationFrame(move);
+    // Only run the auto-scroll while the slider is on screen (saves battery/CPU).
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && animationFrame === null) {
+        animationFrame = requestAnimationFrame(move);
+      } else if (!entry.isIntersecting && animationFrame !== null) {
+        cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+      }
+    });
+    observer.observe(track);
 
     const pause = () => {
       paused = true;
@@ -43,7 +54,8 @@ function Store() {
     track.addEventListener("touchend", resume);
 
     return () => {
-      cancelAnimationFrame(animationFrame);
+      observer.disconnect();
+      if (animationFrame !== null) cancelAnimationFrame(animationFrame);
       track.removeEventListener("mouseenter", pause);
       track.removeEventListener("mouseleave", resume);
       track.removeEventListener("touchstart", pause);
@@ -75,7 +87,7 @@ function Store() {
     <section id="stor">
       <div className="mx-auto max-w-7xl px-5">
         <div className="flex flex-col items-center gap-5 px-5 py-16 md:px-10 md:py-20 lg:px-[70px] lg:py-[100px]">
-          <span className="font-body text-sm font-bold tracking-wider text-[#EB6D2F]">
+          <span className="font-body text-sm font-bold tracking-wider text-[#B84A14]">
             STORE
           </span>
 
@@ -101,7 +113,7 @@ function Store() {
               Loading honey products...
             </p>
           ) : error ? (
-            <p className="w-full py-10 text-center text-red-600">{error}</p>
+            <p className="w-full py-10 text-center text-red-700">{error}</p>
           ) : products.length === 0 ? (
             <p className="w-full py-10 text-center">No products available.</p>
           ) : (
@@ -119,7 +131,7 @@ function Store() {
         <div className="flex justify-center pb-16 pt-10 md:pb-20">
           <Link
             to="/products"
-            className="group inline-flex items-center gap-2 rounded-[10px] border-2 border-[#EB6D2F] px-7 py-3 font-heading font-bold text-[#5A3733] transition hover:bg-[#EB6D2F] hover:text-white"
+            className="group inline-flex items-center gap-2 rounded-[10px] border-2 border-[#EB6D2F] px-7 py-3 font-heading font-bold text-[#5A3733] transition hover:bg-[#C2501A] hover:text-white"
           >
             See All Products
             <ArrowRight

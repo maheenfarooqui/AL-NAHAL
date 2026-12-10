@@ -16,7 +16,7 @@ const AdminProtectedRoute = () => {
         } else {
           setStatus("user");
         }
-      } catch (error) {
+      } catch {
         setStatus("guest");
       }
     };

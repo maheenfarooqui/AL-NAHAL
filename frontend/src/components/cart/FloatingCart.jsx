@@ -1,10 +1,11 @@
 
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { ShoppingCart, X, Trash2, Plus, Minus, CheckCircle } from "lucide-react";
+import { X, Trash2, Plus, Minus, CheckCircle } from "lucide-react";
 import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
 import shoppingBag from "../../assets/cart.png"
+import { sizedImage } from "../../utils/imageUrl";
 
 import {
   selectCartCount,
@@ -107,14 +108,15 @@ function FloatingCart() {
           aria-label={`Open cart, ${cartCount} items`}
           className="fixed top-26 right-6 z-[1100] flex h-14 w-14 items-center justify-center text-white rounded-full shadow-xl transition hover:scale-110  cursor-pointer"
         >
-          {/* <ShoppingCart size={25} /> */}
-            <img
-                    src={shoppingBag}
-                    alt="Honey Production Company logo"
-                    className="w-[80px] md:w-[100px]"
-                  />
+          <img
+            src={shoppingBag}
+            alt=""
+            width="128"
+            height="128"
+            className="w-[80px] md:w-[100px]"
+          />
 
-          <span className="absolute -right-1 -top-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-[#EB6D2F] px-1 text-xs font-bold text-white">
+          <span className="absolute -right-1 -top-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-[#C2501A] px-1 text-xs font-bold text-white">
             {cartCount}
           </span>
         </button>
@@ -141,7 +143,7 @@ function FloatingCart() {
               </p>
 
               <p className="mt-3 text-sm text-gray-600">Total Amount</p>
-              <p className="font-bold text-[#EB6D2F]">
+              <p className="font-bold text-[#B84A14]">
                 Rs. {placedOrder.totalAmount?.toLocaleString("en-PK")}
               </p>
               <p className="text-xs text-gray-500">
@@ -162,7 +164,7 @@ function FloatingCart() {
                       setPlacedOrder(null);
                       setIsOpen(false);
                     }}
-                    className="font-semibold text-[#EB6D2F] underline"
+                    className="font-semibold text-[#B84A14] underline"
                   >
                     Continue with Google
                   </Link>{" "}
@@ -177,7 +179,7 @@ function FloatingCart() {
                       setPlacedOrder(null);
                       setIsOpen(false);
                     }}
-                    className="font-semibold text-[#EB6D2F] underline"
+                    className="font-semibold text-[#B84A14] underline"
                   >
                     My Orders
                   </Link>
@@ -192,7 +194,7 @@ function FloatingCart() {
                 setPlacedOrder(null);
                 setIsOpen(false);
               }}
-              className="mt-6 w-full rounded-xl bg-[#EB6D2F] px-5 py-3 font-bold text-white hover:bg-[#EDAC1D]"
+              className="mt-6 w-full rounded-xl bg-[#C2501A] px-5 py-3 font-bold text-white hover:bg-[#EDAC1D]"
             >
               Continue Shopping
             </button>
@@ -249,7 +251,7 @@ function FloatingCart() {
                     >
                       <div className="flex h-24 w-24 shrink-0 items-center justify-center p-2">
                         <img
-                          src={item.image}
+                          src={sizedImage(item.image, 160)}
                           alt={item.name}
                           className="h-full w-full object-contain"
                         />
@@ -260,7 +262,7 @@ function FloatingCart() {
                           {item.name}
                         </h3>
 
-                        <p className="mt-1 font-bold text-[#EB6D2F]">
+                        <p className="mt-1 font-bold text-[#B84A14]">
                           Rs. {item.price}
                         </p>
 
@@ -447,7 +449,7 @@ function FloatingCart() {
                 type="submit"
                 form="order-form"
                 disabled={cartItems.length === 0 || isSubmitting}
-                className="w-full rounded-xl bg-[#EB6D2F] px-5 py-3 font-bold text-white transition hover:bg-[#EDAC1D] disabled:cursor-not-allowed disabled:opacity-50"
+                className="w-full rounded-xl bg-[#C2501A] px-5 py-3 font-bold text-white transition hover:bg-[#EDAC1D] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isSubmitting ? "Placing Order..." : "Confirm Order"}
               </button>

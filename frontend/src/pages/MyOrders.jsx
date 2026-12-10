@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getMyOrders } from "../api/orderApi/orderApi";
 import { Link } from "react-router-dom";
+import { sizedImage } from "../utils/imageUrl";
 
 const orderSteps = [
   "PLACED",
@@ -13,7 +14,7 @@ const orderSteps = [
 function OrderTracking({ status }) {
   if (status === "CANCELLED") {
     return (
-      <div className="mt-5 rounded-lg bg-red-50 p-4 text-red-600">
+      <div className="mt-5 rounded-lg bg-red-50 p-4 text-red-700">
         This order has been cancelled.
       </div>
     );
@@ -37,7 +38,7 @@ function OrderTracking({ status }) {
               <div
                 className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
                   completed
-                    ? "bg-[#EB6D2F] text-white"
+                    ? "bg-[#C2501A] text-white"
                     : "bg-gray-200 text-gray-500"
                 }`}
               >
@@ -120,7 +121,7 @@ function MyOrders() {
   }
 
   return (
-    <section className="min-h-screen px-4 py-12">
+    <main className="min-h-screen px-4 py-12">
       <div className="max-w-5xl mx-auto">
         <div className="mb-8">
           <Link to="/" className="text-sm transition tex-red-600 hover:text-yellow">
@@ -183,7 +184,8 @@ function MyOrders() {
                       className="flex items-center gap-4"
                     >
                       <img
-                        src={item.image}
+                        src={sizedImage(item.image, 128)}
+                        loading="lazy"
                         alt={item.name}
                         className="w-16 h-16 object-cover rounded-lg bg-gray-100"
                       />
@@ -227,7 +229,7 @@ function MyOrders() {
           </div>
         )}
       </div>
-    </section>
+    </main>
   );
 }
 

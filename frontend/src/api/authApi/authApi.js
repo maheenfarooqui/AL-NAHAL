@@ -19,9 +19,14 @@ export const logoutUser = async () => {
   return response.data;
 };
 
-// Get current logged-in user
+// Get current logged-in user. Throws when nobody is logged in.
+// Uses /auth/session, which answers 200 with user = null for guests, so
+// visitors do not get a 401 error in the browser console on every page.
 export const getCurrentUser = async () => {
-  const response = await api.get("/auth/me");
+  const response = await api.get("/auth/session");
+  if (!response.data?.user) {
+    throw new Error("Not logged in");
+  }
   return response.data;
 };
 // Google Login

@@ -11,7 +11,7 @@ const ProtectedRoute = () => {
       try {
         await getCurrentUser();
         setIsAuthenticated(true);
-      } catch (error) {
+      } catch {
         setIsAuthenticated(false);
       }
     };

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { getAllOrders, updateOrderStatus } from "../../api/orderApi/orderApi";
 
@@ -101,7 +101,7 @@ const AdminOrders = () => {
         <p className="text-red-500">{error}</p>
         <button
           onClick={fetchOrders}
-          className="rounded-lg bg-[#EB6D2F] px-5 py-2 text-white"
+          className="rounded-lg bg-[#C2501A] px-5 py-2 text-white"
         >
           Try Again
         </button>
@@ -125,7 +125,7 @@ const AdminOrders = () => {
 
           <button
             onClick={fetchOrders}
-            className="rounded-lg bg-[#EB6D2F] px-5 py-2.5 font-medium text-white transition hover:bg-[#d95d25]"
+            className="rounded-lg bg-[#C2501A] px-5 py-2.5 font-medium text-white transition hover:bg-[#d95d25]"
           >
             Refresh Orders
           </button>

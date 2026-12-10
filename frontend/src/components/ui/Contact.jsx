@@ -47,7 +47,7 @@ const [loading, setLoading] = useState(false);
       {/* Left: Contact information */}
       <div className="flex flex-col lg:w-1/2">
         <div className="flex flex-col gap-5">
-          <span className="font-body text-sm font-bold tracking-widest text-[#EB6D2F]">
+          <span className="font-body text-sm font-bold tracking-widest text-[#B84A14]">
             CONTACTS
           </span>
 
@@ -137,7 +137,7 @@ const [loading, setLoading] = useState(false);
            <button
             type="submit"
              disabled={loading}
-            className="cursor-pointer mt-4 h-11 w-full max-w-[350px] rounded-sm bg-[#EB6D2F] font-heading text-lg font-bold text-white transition-colors duration-200 hover:bg-[#EDAC1D]"
+            className="cursor-pointer mt-4 h-11 w-full max-w-[350px] rounded-sm bg-[#C2501A] font-heading text-lg font-bold text-white transition-colors duration-200 hover:bg-[#EDAC1D]"
          
           >  {loading ? "Submitting..." : "Request a Quote"}
           

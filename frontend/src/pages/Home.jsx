@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import Header from '../components/layout/Header'
 import Footer from '../components/layout/Footer'
@@ -26,7 +26,8 @@ const Home = () => {
 
   return (
     <div>
-        <Header /> 
+      <Header />
+      <main>
       <Hero />
       <WhatWeDo />
       <WhyUs />
@@ -35,6 +36,7 @@ const Home = () => {
       <Testimonials />
       <FAQ />
       <Contact />
+      </main>
       <Footer />
     </div>
   )

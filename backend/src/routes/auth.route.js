@@ -5,10 +5,11 @@ import {
   loginUser,
   logoutUser,
   currentUser,
+  sessionUser,
   googleAuthCallback
 } from "../controllers/auth.controller.js";
 
-import { verifyToken } from "../middlewares/auth.middleware.js";
+import { verifyToken, optionalAuth } from "../middlewares/auth.middleware.js";
 import { loginLimiter, registerLimiter } from "../middlewares/rateLimit.middleware.js";
 
 const router = express.Router();
@@ -17,6 +18,7 @@ router.post("/register", registerLimiter, registerUser);
 router.post("/login", loginLimiter, loginUser);
 router.post("/logout", logoutUser);
 router.get("/me", verifyToken, currentUser);
+router.get("/session", optionalAuth, sessionUser);
 router.get(
   "/google",
   passport.authenticate("google", {

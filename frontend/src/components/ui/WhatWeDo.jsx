@@ -1,9 +1,8 @@
-import React from "react";
-import honeybee from "../../assets/honeybee.png";
-import honey from "../../assets/honey.png";
-import honeycomb from "../../assets/honeycomb.png";
+import honeybee from "../../assets/honeybee.webp";
+import honey from "../../assets/honey.webp";
+import honeycomb from "../../assets/honeycomb.webp";
 
-import { motion } from "framer-motion";
+import { useInView } from "../../hooks/useInView";
 import HoneyAnim from "../layout/HoneyAnim";
 const services = [
   {
@@ -33,10 +32,12 @@ const services = [
 ];
 
 const WhatWeDo = () => {
+  const [cardsRef, cardsVisible] = useInView(0.2);
+
   return (
     <section className="flex flex-col items-center gap-5 px-5 py-16 md:px-10 md:py-20 lg:px-[70px] lg:py-[100px]">
       {/* Section Heading */}
-      <span className="font-body text-sm font-bold tracking-wider text-[#EB6D2F]">
+      <span className="font-body text-sm font-bold tracking-wider text-[#B84A14]">
         SERVICES
       </span>
 
@@ -51,43 +52,20 @@ const WhatWeDo = () => {
       </p>
 
       {/* Service Cards */}
-
-      {/* Service Cards */}
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={{
-          hidden: {},
-          visible: {
-            transition: {
-              staggerChildren: 0.2,
-            },
-          },
-        }}
+      <div
+        ref={cardsRef}
         className="mt-8 grid w-full max-w-6xl grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3"
       >
-        {services.map((service) => (
-          <motion.div
+        {services.map((service, index) => (
+          <div
             key={service.id}
-            variants={{
-              hidden: {
-                opacity: 0,
-                y: 70,
-              },
-              visible: {
-                opacity: 1,
-                y: 0,
-              },
-            }}
-            transition={{
-              duration: 0.7,
-              ease: "easeOut",
-            }}
-            className="flex flex-col items-center rounded-sm bg-white px-6 py-10 text-center transition duration-300 hover:-translate-y-2 hover:shadow-lg"
+            style={{ transitionDelay: `${index * 0.2}s` }}
+            className={`reveal flex flex-col items-center rounded-sm bg-white px-6 py-10 text-center hover:shadow-lg ${cardsVisible ? "is-visible" : ""}`}
           >
-            <img
+            <img loading="lazy" decoding="async"
               src={service.image}
+              width="100"
+              height="100"
               alt={service.imageAlt}
               className="mb-5 h-25 w-25 object-contain"
             />
@@ -102,13 +80,13 @@ const WhatWeDo = () => {
 
             <a
               href="#contactOur"
-              className="mt-5 font-body font-bold text-[#EB6D2F] no-underline transition-colors duration-200 hover:text-[#EDAC1D]"
+              className="mt-5 font-body font-bold text-[#B84A14] no-underline transition-colors duration-200 hover:text-[#EDAC1D]"
             >
               Learn More →
             </a>
-          </motion.div>
+          </div>
         ))}
-      </motion.div>
+      </div>
     </section>
   );
 };

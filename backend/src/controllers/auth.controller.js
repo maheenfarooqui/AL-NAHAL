@@ -207,4 +207,26 @@ async function googleAuthCallback(req, res) {
 
 
 
-export { registerUser, loginUser ,logoutUser,currentUser ,googleAuthCallback};
+// Like currentUser, but for guests too: always 200, with user = null when
+// nobody is logged in. Lets the site check login on every page without the
+// browser logging a 401 error each time a guest visits.
+async function sessionUser(req, res) {
+  try {
+    const userId = req.user?.id;
+    const user = userId
+      ? await userModel.findById(userId).select("-password")
+      : null;
+
+    return res.status(200).json({
+      success: true,
+      user: user || null,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error",
+    });
+  }
+}
+
+export { registerUser, loginUser ,logoutUser,currentUser ,sessionUser,googleAuthCallback};

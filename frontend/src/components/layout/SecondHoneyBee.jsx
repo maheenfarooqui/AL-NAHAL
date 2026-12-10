@@ -1,21 +1,15 @@
-import { motion } from "framer-motion";
 import honeybee from "../../assets/honebe2.png";
 
+// A bee hovering in place (desktop only).
 function SecondHoneyBee({ className = "" }) {
   return (
-    <motion.img
+    <img
       src={honeybee}
-      alt="Honeybee"
-      animate={{
-        x: [0, 15, 0, -15, 0],
-        y: [0, -10, 0, 10, 0],
-      }}
-      transition={{
-        duration: 4,
-        repeat: Infinity,
-        ease: "easeInOut",
-      }}
-      className={`hidden lg:block absolute z-10 h-16 w-16 object-contain ${className}`}
+      alt=""
+      aria-hidden="true"
+      width="37"
+      height="64"
+      className={`bee-anim bee-hover pointer-events-none absolute z-10 hidden h-16 w-16 object-contain lg:block ${className}`}
     />
   );
 }

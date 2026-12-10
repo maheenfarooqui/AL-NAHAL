@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import logo from "../assets/logo.gif";
+import logo from "../assets/logo.webp";
 import { registerUser, loginUser, googleLogin } from "../api/authApi/authApi";
 
 export default function Auth() {
@@ -71,7 +71,7 @@ export default function Auth() {
             {isLogin ? "Welcome Back!" : "Create Account"}
           </h1>
 
-          <p className="mb-7 mt-3 text-sm leading-6 text-[#8B7770]">
+          <p className="mb-7 mt-3 text-sm leading-6 text-[#7A6A60]">
             {isLogin
               ? "Sign in to continue your Al-Nahal journey."
               : "Create your account and discover the goodness of natural honey."}
@@ -139,7 +139,7 @@ export default function Auth() {
             </div>
 
             {!isLogin && (
-              <p className="text-xs leading-5 text-[#8B7770]">
+              <p className="text-xs leading-5 text-[#7A6A60]">
                 <span className="mr-2 text-[#F36B32]">✦</span>
                 Your account, your favorite honey, all in one place.
               </p>
@@ -177,7 +177,7 @@ export default function Auth() {
               Continue with Google
             </button>
           </div>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-1 text-xs text-[#8B7770]">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-1 text-xs text-[#7A6A60]">
             <span>
               {isLogin ? "Don't have an account?" : "Already have an account?"}
             </span>
@@ -230,7 +230,7 @@ export default function Auth() {
                     <h3 className="text-sm font-bold font-body text-[#603A35]">
                       {title}
                     </h3>
-                    <p className="mt-1 text-xs leading-5 text-[#8B7770]">
+                    <p className="mt-1 text-xs leading-5 text-[#7A6A60]">
                       {description}
                     </p>
                   </div>

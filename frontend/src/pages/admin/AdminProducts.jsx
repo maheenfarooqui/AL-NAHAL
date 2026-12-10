@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import {
   getProducts,
@@ -27,7 +27,7 @@ const AdminProducts = () => {
   const [imagePreview, setImagePreview] = useState("");
   const fetchProducts = async () => {
     try {
-      const response = await getProducts();
+      const response = await getProducts({ fresh: true });
       setProducts(response.products || []);
     } catch (error) {
       toast.error(error.response?.data?.message || "Failed to load products.");
@@ -272,7 +272,7 @@ const AdminProducts = () => {
               <button
                 type="submit"
                 disabled={saving}
-                className="font-heading cursor-pointer rounded-lg bg-[#EB6D2F] px-6 py-3 font-medium text-white transition hover:bg-[#d95d25] disabled:opacity-50"
+                className="font-heading cursor-pointer rounded-lg bg-[#C2501A] px-6 py-3 font-medium text-white transition hover:bg-[#d95d25] disabled:opacity-50"
               >
                 {saving
                   ? "Saving..."
@@ -343,7 +343,7 @@ const AdminProducts = () => {
                     <p className="text-sm text-gray-500">
                       {product.weight} · {product.slug}
                     </p>
-                    <p className="mt-1 font-medium text-[#EB6D2F]">
+                    <p className="mt-1 font-medium text-[#B84A14]">
                       Rs. {Number(product.price).toLocaleString("en-PK")}
                     </p>
                     <p className="text-sm text-gray-500">
@@ -355,7 +355,7 @@ const AdminProducts = () => {
                     <button
                       type="button"
                       onClick={() => handleEdit(product)}
-                      className="cursor-pointer rounded-lg border border-[#EB6D2F] px-4 py-2 text-sm font-medium text-[#EB6D2F] hover:bg-orange-50"
+                      className="cursor-pointer rounded-lg border border-[#EB6D2F] px-4 py-2 text-sm font-medium text-[#B84A14] hover:bg-orange-50"
                     >
                       Edit
                     </button>
@@ -363,7 +363,7 @@ const AdminProducts = () => {
                     <button
                       type="button"
                       onClick={() => handleDelete(product._id)}
-                      className="cursor-pointer rounded-lg bg-red-50 px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-100"
+                      className="cursor-pointer rounded-lg bg-red-50 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-100"
                     >
                       Delete
                     </button>

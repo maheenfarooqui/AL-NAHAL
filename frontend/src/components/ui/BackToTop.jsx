@@ -1,7 +1,4 @@
-
-
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 
 export function BackToTop() {
@@ -12,6 +9,7 @@ export function BackToTop() {
       setVisible(window.scrollY > 500);
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
@@ -27,42 +25,19 @@ export function BackToTop() {
   };
 
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.button
-          type="button"
-          onClick={scrollToTop}
-          aria-label="Back to top"
-          initial={{
-            opacity: 0,
-            y: -120,
-            scale: 0.8,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-            scale: 1,
-          }}
-          exit={{
-            opacity: 0,
-            y: -80,
-            scale: 0.8,
-          }}
-          transition={{
-            type: "spring",
-            stiffness: 260,
-            damping: 18,
-            mass: 0.8,
-          }}
-          className="fixed bottom-6 right-6 z-[900] flex h-12 w-12 items-center justify-center rounded-full cursor-pointer bg-[#EB6D2F] text-white shadow-lg transition-colors duration-300 
-          hover:bg-[#EB6D2F] md:bottom-8 md:right-8"
-        >
-          <ArrowUp
-            className="h-5 w-5"
-            strokeWidth={1.5}
-          />
-        </motion.button>
-      )}
-    </AnimatePresence>
+    <button
+      type="button"
+      onClick={scrollToTop}
+      aria-label="Back to top"
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
+      className={`fixed bottom-6 right-6 z-[900] flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-[#C2501A] text-white shadow-lg transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] md:bottom-8 md:right-8 ${
+        visible
+          ? "translate-y-0 scale-100 opacity-100"
+          : "pointer-events-none -translate-y-20 scale-80 opacity-0"
+      }`}
+    >
+      <ArrowUp className="h-5 w-5" strokeWidth={1.5} />
+    </button>
   );
 }

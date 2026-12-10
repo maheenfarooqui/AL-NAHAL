@@ -1,4 +1,4 @@
-import React from "react";
+import { Suspense } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -38,7 +38,7 @@ const AdminLayout = () => {
       await logoutUser();
       toast.success("Logged out successfully");
       navigate("/auth");
-    } catch (error) {
+    } catch {
       toast.error("Logout failed");
     }
   };
@@ -90,7 +90,7 @@ const AdminLayout = () => {
 
           <button
             onClick={handleLogout}
-            className="font-heading w-full flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50 rounded-lg"
+            className="font-heading w-full flex items-center gap-3 px-4 py-3 text-red-700 hover:bg-red-50 rounded-lg"
           >
             <LogOut size={20} />
             Logout
@@ -100,7 +100,7 @@ const AdminLayout = () => {
 
       {/* Main Content */}
       <main className="flex-1 min-w-0 p-6">
-        <Outlet />
+        <Suspense fallback={<div className="py-20 text-center text-[#5A3733]">Loading...</div>}><Outlet /></Suspense>
       </main>
     </div>
   );

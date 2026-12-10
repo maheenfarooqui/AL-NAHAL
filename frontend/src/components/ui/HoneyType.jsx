@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from "react";
-import bg from "../../assets/bg.png";
+import { useEffect, useRef } from "react";
+import bg from "../../assets/bg.webp";
 import tick from "../../assets/tick.png";
 import img1 from "../../assets/img1.svg";
 import img2 from "../../assets/img2.svg";
@@ -84,8 +84,10 @@ const HoneyType = () => {
 
   return (
     <>
-      <img
+      <img loading="lazy" decoding="async"
         src={bg}
+        width="1200"
+        height="72"
         alt=""
         aria-hidden="true"
         className="block h-auto w-full object-cover"
@@ -98,7 +100,7 @@ const HoneyType = () => {
         {/* LEFT SIDE */}
         <div className="w-full lg:w-[42%]">
           <div>
-            <span className="font-body text-sm font-bold tracking-wider text-[#EB6D2F]">
+            <span className="font-body text-sm font-bold tracking-wider text-[#5A3733]">
               TYPES OF HONEY
             </span>
 
@@ -118,8 +120,10 @@ const HoneyType = () => {
                 key={benefit}
                 className="flex items-start gap-3 font-body text-sm leading-6 text-[#41393F] md:text-base"
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src={tick}
+                  width="20"
+                  height="20"
                   alt=""
                   aria-hidden="true"
                   className="mt-1 h-5 w-5 shrink-0 object-contain"
@@ -143,8 +147,10 @@ const HoneyType = () => {
                 className="bg-white flex w-full shrink-0 snap-start flex-col items-center rounded-sm bg-[#F9F4F0] p-6 text-center shadow-sm sm:w-[calc(50%-12px)]"
               >
                 <div className="flex h-25 w-full items-center justify-center">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={flavor.image}
+                    width="100"
+                    height="100"
                     alt={flavor.name}
                     className="h-full w-full object-contain"
                   />
@@ -160,7 +166,7 @@ const HoneyType = () => {
 
                 <a
                   href="#stor"
-                  className="mt-6 inline-flex rounded-[10px] bg-[#EB6D2F] px-6 py-3 font-body font-bold text-white no-underline transition-colors duration-200 hover:bg-[#EDAC1D]"
+                  className="mt-6 inline-flex rounded-[10px] bg-[#C2501A] px-6 py-3 font-body font-bold text-white no-underline transition-colors duration-200 hover:bg-[#EDAC1D]"
                 >
                   Shop Now
                 </a>
@@ -174,7 +180,7 @@ const HoneyType = () => {
               type="button"
               onClick={() => scrollCarousel("prev")}
               aria-label="Previous honey flavors"
-              className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#EB6D2F] text-xl text-[#5A3733] transition-colors hover:bg-[#EB6D2F] hover:text-white"
+              className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#EB6D2F] text-xl text-[#5A3733] transition-colors hover:bg-[#C2501A] hover:text-white"
             >
               &#10094;
             </button>
@@ -187,7 +193,7 @@ const HoneyType = () => {
               type="button"
               onClick={() => scrollCarousel("next")}
               aria-label="Next honey flavors"
-              className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#EB6D2F] text-xl text-[#5A3733] transition-colors hover:bg-[#EB6D2F] hover:text-white"
+              className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#EB6D2F] text-xl text-[#5A3733] transition-colors hover:bg-[#C2501A] hover:text-white"
             >
               &#10095;
             </button>

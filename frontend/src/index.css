@@ -1,7 +1,79 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Signika+Negative:wght@700&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-heading: "Signika Negative", sans-serif;
   --font-body: "Open Sans", sans-serif;
+}
+/* Safety net: nothing (animated bees, wide sliders) may cause sideways scroll on phones. */
+html,
+body {
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Bee animations (pure CSS, so no animation library is needed). */
+@keyframes bee-hover {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(15px, -10px); }
+  50% { transform: translate(0, 0); }
+  75% { transform: translate(-15px, 10px); }
+}
+
+@keyframes bee-fly {
+  0% { transform: translate(10%, 0) rotate(0deg); opacity: 0; }
+  9% { opacity: 1; }
+  15% { transform: translate(85%, -12px) rotate(-8deg); }
+  30% { transform: translate(210%, 3px) rotate(5deg); }
+  45% { transform: translate(335%, -10px) rotate(-5deg); }
+  55% { opacity: 1; }
+  60% { transform: translate(410%, 0) rotate(0deg); opacity: 0; }
+  100% { transform: translate(410%, 0); opacity: 0; }
+}
+
+.bee-hover {
+  animation: bee-hover 4s ease-in-out infinite;
+}
+
+.bee-fly {
+  opacity: 0;
+  animation: bee-fly 5s ease-in-out infinite;
+}
+
+/* Cards that rise into place when scrolled into view (see useInView). */
+.reveal {
+  opacity: 0;
+  transform: translateY(70px);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s ease-out;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bee-anim {
+    animation: none !important;
+  }
+
+  .bee-fly {
+    display: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

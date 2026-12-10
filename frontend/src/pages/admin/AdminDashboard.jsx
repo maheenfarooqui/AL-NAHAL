@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Package, ShoppingBag, Clock, CheckCircle } from "lucide-react";
 import { getProducts } from "../../api/productApi/productApi";
 import { getAllOrders } from "../../api/orderApi/orderApi";
@@ -15,7 +15,7 @@ const AdminDashboard = () => {
     const fetchDashboardData = async () => {
       try {
         const [productResponse, orderResponse] = await Promise.all([
-          getProducts(),
+          getProducts({ fresh: true }),
           getAllOrders(),
         ]);
 

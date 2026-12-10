@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { Search, Truck } from "lucide-react";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
@@ -72,7 +71,7 @@ export default function Products() {
          
 
           <div className="flex flex-col items-center gap-5 py-10 text-center md:py-10">
-            <span className="font-body text-sm font-bold tracking-wider text-[#EB6D2F]">
+            <span className="font-body text-sm font-bold tracking-wider text-[#B84A14]">
               STORE
             </span>
 
@@ -96,7 +95,7 @@ export default function Products() {
               <span className="sr-only">Search honey</span>
               <Search
                 size={18}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#8B7770]"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7A6A60]"
               />
               <input
                 type="search"
@@ -108,12 +107,12 @@ export default function Products() {
             </label>
 
             <div className="flex items-center justify-between gap-4 sm:justify-end">
-              <p className="text-sm text-[#8B7770]">
+              <p className="text-sm text-[#7A6A60]">
                 {loading ? "Loading..." : `${visibleProducts.length} products`}
               </p>
 
               <label className="flex items-center gap-2 text-sm text-[#5A3733]">
-                <span className="hidden sm:inline">Sort by</span>
+                <span className="sr-only sm:not-sr-only">Sort by</span>
                 <select
                   value={sort}
                   onChange={(e) => setSort(e.target.value)}
@@ -139,7 +138,7 @@ export default function Products() {
               ))}
             </div>
           ) : error ? (
-            <p className="py-16 text-center text-red-600">{error}</p>
+            <p className="py-16 text-center text-red-700">{error}</p>
           ) : visibleProducts.length === 0 ? (
             <div className="py-16 text-center">
               <p className="font-heading text-2xl text-[#5A3733]">
@@ -149,7 +148,7 @@ export default function Products() {
                 <button
                   type="button"
                   onClick={() => setSearch("")}
-                  className="mt-4 font-semibold text-[#EB6D2F] underline"
+                  className="mt-4 font-semibold text-[#B84A14] underline"
                 >
                   Clear search
                 </button>
@@ -157,19 +156,19 @@ export default function Products() {
             </div>
           ) : (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {visibleProducts.map((product) => (
+              {visibleProducts.map((product, index) => (
                 <div
                   key={product._id}
                   className="p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
                 >
-                  <ProductCard product={product} />
+                  <ProductCard product={product} priority={index < 2} />
                 </div>
               ))}
             </div>
           )}
 
-          <p className="mt-10 flex items-center justify-center gap-2 text-center text-sm text-[#8B7770]">
-            <Truck size={18} className="shrink-0 text-[#EB6D2F]" />
+          <p className="mt-10 flex items-center justify-center gap-2 text-center text-sm text-[#7A6A60]">
+            <Truck size={18} className="shrink-0 text-[#B84A14]" />
             Cash on Delivery available. Delivery charges applicable according
             to area.
           </p>

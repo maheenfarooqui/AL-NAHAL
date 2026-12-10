@@ -45,7 +45,9 @@ function Testimonials() {
     const slider = sliderRef.current;
     if (!slider) return;
 
-    let animationId;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let animationId = null;
     let lastTime = 0;
     const speed = 30; // pixels per second
 
@@ -67,9 +69,22 @@ function Testimonials() {
       animationId = requestAnimationFrame(animate);
     };
 
-    animationId = requestAnimationFrame(animate);
+    // Only run the auto-scroll while the slider is on screen (saves battery/CPU).
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && animationId === null) {
+        lastTime = 0;
+        animationId = requestAnimationFrame(animate);
+      } else if (!entry.isIntersecting && animationId !== null) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+      }
+    });
+    observer.observe(slider);
 
-    return () => cancelAnimationFrame(animationId);
+    return () => {
+      observer.disconnect();
+      if (animationId !== null) cancelAnimationFrame(animationId);
+    };
   }, []);
   return (
     <section
@@ -100,8 +115,10 @@ function Testimonials() {
             key={testimonial.name}
             className="flex w-[85vw] shrink-0 flex-col items-center gap-6 bg-[#663B36] px-6 py-8 shadow-[0_4px_15px_rgba(0,0,0,0.1)] sm:w-[400px] sm:px-8 sm:py-10 lg:w-[450px] lg:gap-[30px] lg:px-10 lg:py-10"
           >
-            <img
+            <img loading="lazy" decoding="async"
               src={testimonial.image}
+              width="100"
+              height="100"
               alt={testimonial.name}
               className="h-[100px] w-[100px] shrink-0 rounded-full border-4 border-[#EB6D2F] object-cover"
             />

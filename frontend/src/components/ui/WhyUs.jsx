@@ -1,8 +1,8 @@
-import React from "react";
-import honeybeeFarming from "../../assets/honeybeefarming.png";
-import happyBee from "../../assets/hapybee.png";
-import certified from "../../assets/certified.png";
-import fastDelivery from "../../assets/fastdelivery.png";
+import honeybeeFarming from "../../assets/honeybeefarming.webp";
+import honeybeeFarmingSmall from "../../assets/honeybeefarming-420.webp";
+import happyBee from "../../assets/hapybee.webp";
+import certified from "../../assets/certified.webp";
+import fastDelivery from "../../assets/fastdelivery.webp";
 
 const features = [
   {
@@ -39,8 +39,12 @@ const WhyUs = () => {
     >
       {/* Left Image */}
       <div className="w-full lg:w-1/2">
-        <img
+        <img loading="lazy" decoding="async"
           src={honeybeeFarming}
+          srcSet={`${honeybeeFarmingSmall} 420w, ${honeybeeFarming} 756w`}
+          sizes="(min-width: 1024px) 550px, calc(100vw - 40px)"
+          width="756"
+          height="811"
           alt="Honeybee farming"
           className="mx-auto w-full max-w-[550px] rounded-xl object-cover"
         />
@@ -50,7 +54,7 @@ const WhyUs = () => {
       <div className="w-full lg:w-1/2">
         {/* Heading and Description */}
         <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-          <span className="font-body text-sm font-bold tracking-wider text-[#EB6D2F]">
+          <span className="font-body text-sm font-bold tracking-wider text-[#B84A14]">
             WHY CHOOSE US
           </span>
 
@@ -73,8 +77,10 @@ const WhyUs = () => {
               className="flex items-start gap-4"
             >
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#F9F4F0] p-2 sm:h-30 sm:w-30">
-                <img
+                <img loading="lazy" decoding="async"
                   src={feature.image}
+                  width="120"
+                  height="120"
                   alt={feature.imageAlt}
                   className="h-full w-full object-cover"
                 />
