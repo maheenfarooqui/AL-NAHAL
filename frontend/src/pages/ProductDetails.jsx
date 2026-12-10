@@ -6,6 +6,19 @@ import ProductCard from "../components/layout/ProductCard";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
 import { addCartItem } from "../redux/features/cart/cartSlice";
+import Header from "../components/layout/Header";
+import Footer from "../components/layout/Footer";
+
+// Header is fixed, so the content gets top padding to start below it.
+function PageShell({ children }) {
+  return (
+    <div className="bg-[#F8F2EE]">
+      <Header />
+      <div className="pt-24 md:pt-28">{children}</div>
+      <Footer />
+    </div>
+  );
+}
 
 export default function ProductDetails() {
   const { id } = useParams();
@@ -79,14 +92,17 @@ const handleAddToCart = async () => {
 
   if (loading) {
     return (
-      <div className="grid min-h-[60vh] place-items-center bg-[#F8F2EE]">
-        <p className="text-sm text-[#674039]">Loading your honey...</p>
-      </div>
+      <PageShell>
+        <div className="grid min-h-[60vh] place-items-center bg-[#F8F2EE]">
+          <p className="text-sm text-[#674039]">Loading your honey...</p>
+        </div>
+      </PageShell>
     );
   }
 
   if (error || !product) {
     return (
+      <PageShell>
       <div className="grid min-h-[60vh] place-items-center bg-[#F8F2EE] px-5">
         <div className="text-center">
           <h2 className="text-2xl font-bold text-[#603A35]">
@@ -96,13 +112,14 @@ const handleAddToCart = async () => {
             {error || "This product may no longer be available."}
           </p>
           <Link
-            to="/"
+            to="/products"
             className="mt-6 inline-block rounded-md bg-[#F36B32] px-6 py-3 text-sm font-semibold text-white"
           >
             Back to Store
           </Link>
         </div>
       </div>
+      </PageShell>
     );
   }
 
@@ -110,6 +127,7 @@ const handleAddToCart = async () => {
   const imageUrl = product.image;
 
   return (
+    <PageShell>
     <main className="min-h-screen bg-[#F8F2EE] px-5 py-8 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
         <Link
@@ -252,6 +270,7 @@ const handleAddToCart = async () => {
         )}
       </div>
     </main>
+    </PageShell>
   );
 }
 
