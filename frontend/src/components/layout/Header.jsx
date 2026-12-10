@@ -100,11 +100,13 @@ const Header = () => {
       {/* <header className="w-full "> */}
       <nav className="flex items-center justify-between px-5 py-3 md:px-10 lg:px-[70px]">
         {/* Logo */}
-        <img
-          src={logo}
-          alt="Alnahal logo"
-          className="w-[160px] md:w-[180px] lg:w-[200px]"
-        />
+        <Link to="/" aria-label="Al-Nahal home">
+          <img
+            src={logo}
+            alt="Alnahal logo"
+            className="w-[160px] md:w-[180px] lg:w-[200px]"
+          />
+        </Link>
 
         {/* Hamburger */}
         <button
@@ -136,7 +138,7 @@ const Header = () => {
           {/* Links */}
           <div className="flex w-full flex-col items-start gap-5 md:w-auto md:flex-row md:items-center md:gap-[30px]">
             <a
-              href="#about"
+              href="/#about"
               onClick={closeMenu}
               className="font-heading text-lg text-[#5A3733] no-underline transition hover:text-[#EB6D2F] md:text-base"
             >
@@ -144,23 +146,25 @@ const Header = () => {
             </a>
 
             <a
-              href="#honeys"
+              href="/#honeys"
               onClick={closeMenu}
               className="font-heading text-lg text-[#5A3733] no-underline transition hover:text-[#EB6D2F] md:text-base"
             >
               Types of Honey
             </a>
 
-            <a
-              href="#stor"
+            <Link
+              to="/products"
               onClick={closeMenu}
-              className="font-heading text-lg text-[#5A3733] no-underline transition hover:text-[#EB6D2F] md:text-base"
+              className={`font-heading text-lg no-underline transition hover:text-[#EB6D2F] md:text-base ${
+                location.pathname === "/products" ? "text-[#EB6D2F]" : "text-[#5A3733]"
+              }`}
             >
               Store
-            </a>
+            </Link>
 
             <a
-              href="#ourTest"
+              href="/#ourTest"
               onClick={closeMenu}
               className="font-heading text-lg text-[#5A3733] no-underline transition hover:text-[#EB6D2F] md:text-base"
             >
@@ -168,7 +172,7 @@ const Header = () => {
             </a>
 
             <a
-              href="#contactOur"
+              href="/#contactOur"
               onClick={closeMenu}
               className="font-heading text-lg text-[#5A3733] no-underline transition hover:text-[#EB6D2F] md:text-base"
             >
@@ -176,12 +180,13 @@ const Header = () => {
             </a>
           </div>
    {/* Buy Honey */}
-          <button
+          <Link
+            to="/products"
             onClick={closeMenu}
             className="rounded-[10px] border-2 border-[#EB6D2F] bg-transparent px-5 py-2.5 font-heading font-bold text-[#5A3733] transition hover:bg-[#EB6D2F] hover:text-white md:ml-5"
-          > 
-            <a href="#stor">Buy Honey</a>
-           </button> 
+          >
+            Buy Honey
+          </Link>
         
 {!checkingAuth && (
   <div className="relative ml-5">

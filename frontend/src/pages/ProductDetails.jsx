@@ -1,7 +1,8 @@
 
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getProductById } from "../api/productApi/productApi";
+import { getProductById, getProducts } from "../api/productApi/productApi";
+import ProductCard from "../components/layout/ProductCard";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
 import { addCartItem } from "../redux/features/cart/cartSlice";
@@ -14,6 +15,19 @@ export default function ProductDetails() {
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [allProducts, setAllProducts] = useState([]);
+
+  // Load all products once for the "More Honey" grid below the product.
+  useEffect(() => {
+    getProducts()
+      .then((data) => setAllProducts(Array.isArray(data) ? data : data.products || []))
+      .catch(() => setAllProducts([]));
+  }, []);
+
+  // Opening another product from the grid: start at the top of the page.
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [id]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -99,7 +113,7 @@ const handleAddToCart = async () => {
     <main className="min-h-screen bg-[#F8F2EE] px-5 py-8 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-6xl">
         <Link
-          to="/"
+          to="/products"
           className="inline-flex items-center gap-2 text-sm text-[#8B7770] transition hover:text-[#F36B32]"
         >
           <span>←</span> Back to Store
@@ -206,6 +220,36 @@ const handleAddToCart = async () => {
             </div>
           </div>
         </section>
+
+        {/* Other products */}
+        {allProducts.some((item) => item._id !== product._id) && (
+          <section className="mt-14 pb-6">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <h2 className="font-heading text-3xl font-bold text-[#603A35] sm:text-4xl">
+                More Honey
+              </h2>
+              <Link
+                to="/products"
+                className="text-sm font-semibold text-[#EB6D2F] transition hover:text-[#EDAC1D]"
+              >
+                See all products →
+              </Link>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {allProducts
+                .filter((item) => item._id !== product._id)
+                .map((item) => (
+                  <div
+                    key={item._id}
+                    className="p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                  >
+                    <ProductCard product={item} />
+                  </div>
+                ))}
+            </div>
+          </section>
+        )}
       </div>
     </main>
   );

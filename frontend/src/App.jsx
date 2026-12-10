@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Auth from "./pages/Auth";
 import ProductDetails from "./pages/ProductDetails";
+import Products from "./pages/Products";
 import FloatingCart from "./components/cart/FloatingCart";
 import MyOrders from "./pages/MyOrders";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
@@ -19,6 +20,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/auth" element={<Auth />} />
+        <Route path="/products" element={<Products />} />
         <Route path="/product/:id" element={<ProductDetails />} />
         <Route element={<ProtectedRoute />}>
           <Route path="/my-orders" element={<MyOrders />} />

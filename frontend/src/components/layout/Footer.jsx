@@ -1,5 +1,6 @@
 
 import React from "react";
+import { Link } from "react-router-dom";
 import { FaFacebookF, FaYoutube, FaInstagram } from "react-icons/fa";
 import flogo from "../../assets/flogo.png";
 
@@ -23,35 +24,35 @@ const Footer = () => {
       {/* Navigation Links */}
       <div className="flex flex-col items-center justify-center gap-4 md:flex-row md:gap-[23px]">
         <a
-          href="#about"
+          href="/#about"
           className="font-bold text-[#5A3733] no-underline transition-colors duration-200 hover:text-[#EB6D2F]"
         >
           About Us
         </a>
 
         <a
-          href="#honeys"
+          href="/#honeys"
           className="font-bold text-[#5A3733] no-underline transition-colors duration-200 hover:text-[#EB6D2F]"
         >
           Types of Honey
         </a>
 
-        <a
-          href="#stor"
+        <Link
+          to="/products"
           className="font-bold text-[#5A3733] no-underline transition-colors duration-200 hover:text-[#EB6D2F]"
         >
           Store
-        </a>
+        </Link>
 
         <a
-          href="#ourTest"
+          href="/#ourTest"
           className="font-bold text-[#5A3733] no-underline transition-colors duration-200 hover:text-[#EB6D2F]"
         >
           Testimonials
         </a>
 
         <a
-          href="#contactOur"
+          href="/#contactOur"
           className="font-bold text-[#5A3733] no-underline transition-colors duration-200 hover:text-[#EB6D2F]"
         >
           Contact Us

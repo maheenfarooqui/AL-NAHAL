@@ -2,6 +2,7 @@ import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
 import { addCartItem } from "../../redux/features/cart/cartSlice";
 import { Link } from "react-router-dom";
+import { getShortName } from "../../utils/productName";
 
 function ProductCard({ product }) {
   const dispatch = useDispatch();
@@ -36,11 +37,11 @@ function ProductCard({ product }) {
         </div>
 
         <h3 className="mt-4 flex min-h-14 items-center justify-center font-heading text-[25px] font-bold text-[#939393]">
-          {product.name}
+          {getShortName(product.name)}
         </h3>
 
         <p className="mt-2 font-heading text-[25px] font-bold text-[#EDAC1D]">
-          Rs. {product.price}
+          Rs. {Number(product.price).toLocaleString("en-PK")}
         </p>
       </Link>
 

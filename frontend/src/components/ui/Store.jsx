@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { getProducts } from "../../api/productApi/productApi";
 import ProductCard from "../layout/ProductCard";
 import HoneyAnim from "../layout/HoneyAnim";
@@ -112,6 +114,19 @@ function Store() {
               </div>
             ))
           )}
+        </div>
+
+        <div className="flex justify-center pb-16 pt-10 md:pb-20">
+          <Link
+            to="/products"
+            className="group inline-flex items-center gap-2 rounded-[10px] border-2 border-[#EB6D2F] px-7 py-3 font-heading font-bold text-[#5A3733] transition hover:bg-[#EB6D2F] hover:text-white"
+          >
+            See All Products
+            <ArrowRight
+              size={18}
+              className="transition-transform group-hover:translate-x-1"
+            />
+          </Link>
         </div>
       </div>
     </section>
