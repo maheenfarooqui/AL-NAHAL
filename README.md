@@ -178,8 +178,7 @@ Production environment variables and OAuth callback URLs must be configured in t
 Frontend & Full-Stack Developer
 
 - Portfolio: https://maheen-zuhra-portfolio.vercel.app
-- GitHub: Add your GitHub profile URL
-- LinkedIn: Add your LinkedIn profile URL
+- LinkedIn: https://www.linkedin.com/in/maheen-zuhra/
 
 ---
 
