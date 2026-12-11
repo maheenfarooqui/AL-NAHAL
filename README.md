@@ -4,6 +4,15 @@ A full-stack e-commerce platform built to provide customers with a smooth and co
 
 Al-Nahal Honey allows customers to explore honey products, manage their shopping carts, and place orders through a user-friendly interface. It also includes authentication and product management functionality for administrators.
 
+**Live demo:** https://al-nahal.vercel.app
+
+## 🔒 Highlights
+
+- Prices and totals are calculated on the server from the database, never trusted from the browser.
+- Stock is decreased inside a MongoDB transaction, so two customers can't buy the last jar twice.
+- Guests can check out with Cash on Delivery; orders placed as a guest show up under "My Orders" after signing in with Google using the same email.
+- Helmet, rate limiting on login and order routes, and admin-only routes checked on the server.
+
 ## ✨ Features
 
 - **User Authentication:** Register, login, logout, and Google OAuth authentication.
@@ -42,7 +51,7 @@ Al-Nahal Honey allows customers to explore honey products, manage their shopping
 ## 📁 Project Structure
 
 ```text
-Al-Nahal-Honey/
+AL-NAHAL/
 │
 ├── frontend/
 │   ├── public/
@@ -74,8 +83,8 @@ Follow these steps to run the project locally.
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
-cd Al-Nahal-Honey
+git clone https://github.com/maheenfarooqui/AL-NAHAL.git
+cd AL-NAHAL
 ```
 
 ### 2. Setup the Backend

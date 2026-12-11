@@ -20,3 +20,5 @@ Thumbs.db
 # Temporary files
 tmp/
 temp/
+# Local upload leftovers (images now go to ImageKit)
+uploads/

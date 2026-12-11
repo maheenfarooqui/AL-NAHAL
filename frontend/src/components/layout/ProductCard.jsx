@@ -57,7 +57,7 @@ function ProductCard({ product, priority = false }) {
         onClick={handleAddToCart}
         className="mt-7 rounded-[10px] bg-[#C2501A] px-7 py-3 font-['Open_Sans'] font-bold text-white transition-colors duration-200 hover:bg-[#EDAC1D]"
       >
-        Buy Now
+        Add to Cart
       </button>
     </div>
   );

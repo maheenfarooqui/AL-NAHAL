@@ -12,12 +12,12 @@ const Footer = () => {
           src={flogo}
           width="100"
           height="100"
-          alt="Honey Production Company logo"
+          alt="Al-Nahal Honey logo"
           className="w-[80px] md:w-[100px]"
         />
 
         <h1 className="font-heading mt-2 text-center text-[18px] font-normal text-[#7A6A60] md:text-[20px]">
-          Honey Production Company
+          Al-Nahal Honey
         </h1>
       </div>
 
