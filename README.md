@@ -1,10 +1,16 @@
 # 🍯 Al-Nahal Honey
 
-A full-stack e-commerce platform built to provide customers with a smooth and convenient online honey shopping experience.
+A full-stack MERN e-commerce store for **Al-Nahal**, a real raw-honey business in Pakistan. Customers browse honey, add to cart and order with Cash on Delivery; the owner manages products and orders from an admin panel.
 
 Al-Nahal Honey allows customers to explore honey products, manage their shopping carts, and place orders through a user-friendly interface. It also includes authentication and product management functionality for administrators.
 
 **Live demo:** https://al-nahal.vercel.app
+
+## 📸 Screenshots
+
+| Home | Store | Cart & checkout |
+| --- | --- | --- |
+| ![Home page](docs/screenshots/home.jpg) | ![Store page](docs/screenshots/store.jpg) | ![Cart and Cash on Delivery checkout](docs/screenshots/cart-checkout.jpg) |
 
 ## 🔒 Highlights
 

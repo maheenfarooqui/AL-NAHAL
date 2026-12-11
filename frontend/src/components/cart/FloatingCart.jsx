@@ -106,7 +106,7 @@ function FloatingCart() {
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label={`Open cart, ${cartCount} items`}
-          className="fixed top-26 right-6 z-[1100] flex h-14 w-14 items-center justify-center text-white rounded-full shadow-xl transition hover:scale-110  cursor-pointer"
+          className="fixed bottom-24 right-6 md:bottom-28 md:right-8 z-[1100] flex h-14 w-14 items-center justify-center text-white rounded-full shadow-xl transition hover:scale-110  cursor-pointer"
         >
           <img
             src={shoppingBag}
